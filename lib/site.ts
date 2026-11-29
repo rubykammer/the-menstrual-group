@@ -28,6 +28,7 @@ export const navLinks = [
   { href: "/quiz", label: "Quizzes" },
   { href: "/blog", label: "Blog" },
   { href: "/products", label: "Products" },
+  { href: "/shop", label: "Shop" },
   { href: "/forum", label: "Forum" },
   { href: "/about", label: "About" },
 ];
@@ -41,7 +42,7 @@ export function isNavGroup(item: NavItem): item is NavGroup {
 }
 
 /**
- * The header menu: five choices, built around who you are first (someone
+ * The header menu: six choices, built around who you are first (someone
  * with a cycle, or someone supporting them), then reading and community.
  */
 export const mainNav: NavItem[] = [
@@ -64,6 +65,7 @@ export const mainNav: NavItem[] = [
       { href: "/products", label: "Products" },
     ],
   },
+  { href: "/shop", label: "Shop" },
   { href: "/forum", label: "Forum" },
   { href: "/about", label: "About" },
 ];

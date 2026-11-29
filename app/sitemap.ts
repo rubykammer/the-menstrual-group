@@ -64,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...["/your-cycle", "/partners", "/dads", "/friends"].map((path) =>
       entry(path, { priority: 0.8, changeFrequency: "monthly" }),
     ),
+    entry("/shop", { priority: 0.7, changeFrequency: "monthly" }),
     entry("/quiz", { priority: 0.6, changeFrequency: "monthly" }),
     ...quizzes.map((quiz) =>
       entry(`/quiz/${quiz.slug}`, {

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { isNavGroup, mainNav, type NavGroup, type NavLink } from "@/lib/site";
 import { Avatar } from "./Avatar";
+import { BagButton } from "./BagButton";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -230,6 +231,11 @@ export function SiteHeader() {
               <path d="M16.5 16.5L21 21" />
             </svg>
           </Link>
+          <BagButton
+            className={iconButton}
+            current={isCurrent("/shop/bag")}
+            onClick={() => setMenuOpen(false)}
+          />
           {showAdminLink && me?.isAdmin && (
             <Link
               href={adminLink.href}
