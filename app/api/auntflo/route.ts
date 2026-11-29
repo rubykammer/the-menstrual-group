@@ -16,7 +16,7 @@ export const maxDuration = 60;
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 /** At most 30 messages per visitor every 10 minutes. */
-const rateLimited = createRateLimiter(10 * 60 * 1000, 30);
+const rateLimited = createRateLimiter("auntflo", 10 * 60 * 1000, 30);
 
 /** Keeps only well-formed messages, trimmed to the limits, starting with the visitor. */
 function cleanMessages(input: unknown): ChatMessage[] | null {
@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   const apiKey = geminiKey();
   if (!apiKey) return plainText("AuntFlo isn't set up yet.", 503);
 
-  if (rateLimited(visitorIp(request))) {
+  if (await rateLimited(visitorIp(request))) {
     return plainText(
       "You've sent a lot of messages in a short time. Have a breather and try again in a few minutes.",
       429,

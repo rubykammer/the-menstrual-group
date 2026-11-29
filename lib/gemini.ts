@@ -1,8 +1,11 @@
 /**
  * Shared plumbing for the site's Gemini features (AuntFlo and the "Help me
- * say it" helper): which models to try, the API key, a rough rate limit and
- * readable error reasons.
+ * say it" helper): which models to try, the API key, rate limiting and readable
+ * error reasons.
  */
+
+import { createHmac } from "node:crypto";
+import { getAdminSupabase } from "@/lib/admin";
 
 /**
  * The Gemini models that answer, on Google's free tier, tried in order until
@@ -29,18 +32,72 @@ export function geminiKey() {
   return process.env.GEMINI_API_KEY?.trim().replace(/^["']|["']$/g, "").trim();
 }
 
-/** The visitor's IP address, for rate limiting. */
+/** The visitor's IP address, for rate limiting. Vercel sets these headers itself. */
 export function visitorIp(request: Request) {
-  return request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "local";
+  return (
+    request.headers.get("x-real-ip")?.trim() ||
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "local"
+  );
 }
 
 /**
- * A rough per-visitor limit. It lives in this server's memory, so on Vercel
- * each instance counts separately: enough to stop a runaway script, not a
- * determined abuser. It also keeps one visitor from using up the free quota.
+ * Requests per day across all the AI helpers together, whoever sends them,
+ * so many visitors (or one script on many addresses) can't use up the free
+ * Gemini quota. Set AI_DAILY_LIMIT to change it.
+ */
+const dailyLimit = Number(process.env.AI_DAILY_LIMIT) || 1000;
+
+/** A keyed hash of the IP, so the database never holds the address itself. */
+function hashedIp(ip: string) {
+  return createHmac("sha256", process.env.SUPABASE_SECRET_KEY ?? "")
+    .update(ip)
+    .digest("base64url")
+    .slice(0, 22);
+}
+
+/** Counts one hit in Supabase (supabase/rate_limits.sql) and returns the total, or null if it can't. */
+async function sharedHits(key: string, windowSeconds: number) {
+  const supabase = getAdminSupabase();
+  if (!supabase) return null;
+  const { data, error } = await supabase.rpc("hit_rate_limit", {
+    p_key: key,
+    p_window_seconds: windowSeconds,
+  });
+  if (error || typeof data !== "number") {
+    console.error("Rate limit check failed", error);
+    return null;
+  }
+  return data;
+}
+
+/**
+ * A per-visitor limit for one AI helper, plus the site-wide daily cap.
+ * Counts are kept in Supabase so every copy of the server shares them. If
+ * Supabase isn't set up or doesn't answer, it falls back to counting in this
+ * server's memory, which on Vercel only stops a runaway script.
  * Returns a function that records a request and says whether it's over.
  */
-export function createRateLimiter(windowMs: number, maxRequests: number) {
+export function createRateLimiter(
+  name: string,
+  windowMs: number,
+  maxRequests: number,
+) {
+  const inMemory = createMemoryRateLimiter(windowMs, maxRequests);
+  return async function rateLimited(ip: string) {
+    const windowSeconds = Math.round(windowMs / 1000);
+    const [visitor, everyone] = await Promise.all([
+      sharedHits(`${name}:${hashedIp(ip)}`, windowSeconds),
+      sharedHits("ai:all", 24 * 60 * 60),
+    ]);
+    if (everyone !== null && everyone > dailyLimit) return true;
+    if (visitor === null) return inMemory(ip);
+    return visitor > maxRequests;
+  };
+}
+
+/** The in-memory fallback: each server instance counts separately. */
+function createMemoryRateLimiter(windowMs: number, maxRequests: number) {
   const recentRequests = new Map<string, number[]>();
   return function rateLimited(ip: string) {
     const now = Date.now();

@@ -37,6 +37,8 @@ Your article. Use `##` headings to fill the "In this article" list, and a `>` bl
 
 Both use Google's Gemini API (free tier). Set `GEMINI_API_KEY` in your host's environment variables or `.env.local`; until then each says it isn't set up. Shared settings, such as the models tried in order, live in `lib/gemini.ts`.
 
+**Rate limits.** Each visitor can send AuntFlo 30 messages and ask for 15 suggestions every 10 minutes, and all the helpers together answer at most 1,000 requests a day (set `AI_DAILY_LIMIT` to change it) so the free quota can't be used up. The counts are kept in Supabase so they hold across all of Vercel's servers: set it up once by running `supabase/rate_limits.sql` in Supabase's SQL Editor. Until then, or if Supabase doesn't answer, each server counts on its own, which only stops a runaway script. Visitors are stored as a keyed hash of their IP address, deleted after two days.
+
 - **AuntFlo** is the chat in the corner of every page (`components/AuntFlo.tsx`, `app/api/auntflo/route.ts`). Its instructions and the article library it draws on are in `lib/auntflo.ts`.
 - **Help me say it** sits under "Say this, not that" on `/partners`, `/dads` and `/friends` (`components/SayItHelper.tsx`, `app/api/say-it/route.ts`). Visitors describe a moment and get three things they could say, one to avoid and a next step. The example prompts for each page are in `lib/say-it.ts`.
 

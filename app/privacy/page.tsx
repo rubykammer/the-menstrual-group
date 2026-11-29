@@ -83,7 +83,10 @@ export default function PrivacyPage() {
             suggestions on our pages for partners, dads and friends are powered
             by Gemini, an AI made by Google. What you type is sent to Google so
             it can write a reply. We don&apos;t save what you type or link it to
-            your account, and it&apos;s gone when you close the tab.
+            your account, and it&apos;s gone when you close the tab. To stop
+            the helpers being overused, we count how often each visitor asks,
+            using a scrambled code made from your IP address rather than the
+            address itself, and delete the counts after two days.
           </p>
           <p className="mt-3 text-lg">
             We use Google&apos;s free service, so Google may keep what you type

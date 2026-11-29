@@ -19,7 +19,7 @@ import { site } from "@/lib/site";
 export const maxDuration = 30;
 
 /** At most 15 suggestions per visitor every 10 minutes. */
-const rateLimited = createRateLimiter(10 * 60 * 1000, 15);
+const rateLimited = createRateLimiter("say-it", 10 * 60 * 1000, 15);
 
 function instructions(audience: SayItAudience) {
   return `You write the "Help me say it" suggestions on ${site.name}, a warm, honest website about menstrual cycles. The person writing to you is ${sayItAudiences[audience].who}. They describe a real moment to do with periods, cycles, PMS, pain, puberty or a related health worry, and you suggest what they could say.
@@ -88,7 +88,7 @@ export async function POST(request: Request) {
   const apiKey = geminiKey();
   if (!apiKey) return fail("This helper isn't set up yet.", 503);
 
-  if (rateLimited(visitorIp(request))) {
+  if (await rateLimited(visitorIp(request))) {
     return fail(
       "You've asked for a lot of suggestions in a short time. Try again in a few minutes.",
       429,
