@@ -33,6 +33,13 @@ Your article. Use `##` headings to fill the "In this article" list, and a `>` bl
 
 `/products` lists period products, and each has its own page at `/products/<slug>` with how it works, pros and cons, who it might suit, tips, a toxic shock syndrome note for anything worn inside, and sources. The content lives in `lib/products.ts`; add an entry there to add a product, and a drawing for it in `components/illustrations/products.tsx`.
 
+## Shop (demo)
+
+`/shop` sells our own-brand range from `lib/shop.ts`, with a bag kept in the browser (`lib/bag.ts`). It's a demo: no real money ever moves.
+
+- **Without a Stripe key**, checkout is our own pretend form at `/shop/checkout`. It only accepts Stripe's test card numbers (`4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` is declined) and saves nothing.
+- **With a Stripe test key**, checkout goes to real Stripe Checkout in test mode. Create a free Stripe account, open [your test API keys](https://dashboard.stripe.com/test/apikeys), and set the secret key as `STRIPE_SECRET_KEY` in `.env.local` (and in Vercel for the live site). Only keys starting `sk_test_` are used; live keys are ignored, so the shop can't take a real payment. Test orders show up in Stripe's dashboard under Payments, with test mode on.
+
 ## AI helpers
 
 Both use Google's Gemini API (free tier). Set `GEMINI_API_KEY` in your host's environment variables or `.env.local`; until then each says it isn't set up. Shared settings, such as the models tried in order, live in `lib/gemini.ts`.

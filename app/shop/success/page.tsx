@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import { ButtonLink } from "@/components/ButtonLink";
+import { getPaidSession, orderReference } from "@/lib/stripe";
 import { ClearBag } from "./ClearBag";
 
 export const metadata: Metadata = {
@@ -10,11 +12,19 @@ export const metadata: Metadata = {
 export default async function SuccessPage({
   searchParams,
 }: PageProps<"/shop/success">) {
-  const { order } = await searchParams;
-  // Only show references that look like ours, so the page can't be made to
-  // print any text from the address bar.
-  const reference =
-    typeof order === "string" && /^TMG-[A-Z0-9]{6}$/.test(order) ? order : null;
+  const { order, session_id: sessionId } = await searchParams;
+
+  let reference: string | null = null;
+  if (typeof sessionId === "string") {
+    // Back from Stripe Checkout: only say thank you if Stripe says it's paid
+    const session = await getPaidSession(sessionId);
+    if (!session) redirect("/shop/bag");
+    reference = orderReference(session.id);
+  } else if (typeof order === "string" && /^TMG-[A-Z0-9]{6}$/.test(order)) {
+    // From the pretend checkout. Only references that look like ours, so the
+    // page can't be made to print any text from the address bar.
+    reference = order;
+  }
 
   return (
     <div className="page-width pt-16 pb-16 text-center sm:pt-24">

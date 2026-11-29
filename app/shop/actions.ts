@@ -3,6 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isValidEmail } from "@/lib/email";
+import { stripeRequest, stripeTestKey, type CheckoutSession } from "@/lib/stripe";
 import {
   cleanLines,
   currency,
@@ -22,11 +23,6 @@ import {
  *   which only accepts the test card numbers below and stores nothing.
  */
 
-function stripeTestKey() {
-  const key = process.env.STRIPE_SECRET_KEY;
-  return key?.startsWith("sk_test_") ? key : null;
-}
-
 async function origin() {
   const list = await headers();
   const host = list.get("x-forwarded-host") ?? list.get("host") ?? "localhost:3000";
@@ -35,7 +31,7 @@ async function origin() {
   return `${protocol}://${host}`;
 }
 
-async function stripeCheckoutUrl(key: string, lines: BagLine[]) {
+async function stripeCheckoutUrl(lines: BagLine[]) {
   const { rows, shipping } = priceLines(lines);
   const base = await origin();
   const form = new URLSearchParams({
@@ -60,20 +56,11 @@ async function stripeCheckoutUrl(key: string, lines: BagLine[]) {
     form.set(`${prefix}[price_data][product_data][description]`, item.size);
   });
 
-  const response = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+  const session = await stripeRequest<CheckoutSession>("checkout/sessions", {
     method: "POST",
-    headers: {
-      Authorization: `Bearer ${key}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
     body: form,
   });
-  if (!response.ok) {
-    console.error("Stripe checkout failed", response.status, await response.text());
-    return null;
-  }
-  const session = (await response.json()) as { url?: string };
-  return session.url ?? null;
+  return session?.url ?? null;
 }
 
 /** "Buy now" and the bag's checkout button both start here. */
@@ -81,9 +68,8 @@ export async function startCheckout(input: BagLine[]) {
   const lines = cleanLines(input);
   if (lines.length === 0) redirect("/shop/bag");
 
-  const key = stripeTestKey();
-  if (key) {
-    const url = await stripeCheckoutUrl(key, lines);
+  if (stripeTestKey()) {
+    const url = await stripeCheckoutUrl(lines);
     if (url) redirect(url);
     // If Stripe is unreachable, fall back to the pretend checkout.
   }
