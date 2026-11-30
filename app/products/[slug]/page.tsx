@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { ProductArt } from "@/components/illustrations/products";
 import { FavoriteButton } from "@/components/FavoriteButton";
 import { ProductCard } from "@/components/ProductCard";
+import { ShopButtons } from "@/components/ShopButtons";
 import { getProduct, products } from "@/lib/products";
+import { formatPrice, getShopItemForGuide } from "@/lib/shop";
 import { breadcrumbs, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -70,6 +72,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const product = getProduct((await params).slug);
   if (!product) notFound();
 
+  const shopItem = getShopItemForGuide(product.slug);
   const others = products.filter((other) => other.slug !== product.slug);
   const facts = [
     { label: "Worn", value: product.worn },
@@ -106,6 +109,21 @@ export default async function ProductPage({ params }: ProductPageProps) {
           <div>
             <h1 className="text-4xl sm:text-6xl">{product.name}</h1>
             <p className="mt-4 text-lg sm:text-xl">{product.tagline}</p>
+            {shopItem && (
+              <div className="mt-6 max-w-md rounded-card bg-surface p-5 shadow-soft">
+                <p className="text-sm text-muted">
+                  Try ours:{" "}
+                  <span className="font-bold text-foreground">
+                    {shopItem.name}
+                  </span>
+                  , {shopItem.size.toLowerCase()}
+                </p>
+                <p className="mt-1 text-2xl font-extrabold">
+                  {formatPrice(shopItem.price)}
+                </p>
+                <ShopButtons slug={shopItem.slug} name={shopItem.name} />
+              </div>
+            )}
             <FavoriteButton
               kind="product"
               slug={product.slug}

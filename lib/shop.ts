@@ -116,7 +116,12 @@ export function getShopItem(slug: string) {
   return shopItems.find((item) => item.slug === slug);
 }
 
-export type BagLine = { slug: string; quantity: number };
+/** Our own item for a product guide at /products/<guide>, if we sell one. */
+export function getShopItemForGuide(guide: string) {
+  return shopItems.find((item) => item.guide === guide);
+}
+
+export type BagLine ={ slug: string; quantity: number };
 
 /** "slug:2,slug:1" for the checkout page's address. */
 export function encodeLines(lines: BagLine[]) {
