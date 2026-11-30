@@ -42,12 +42,12 @@ Your article. Use `##` headings to fill the "In this article" list, and a `>` bl
 
 ## Pro membership
 
-Pro is a £4.99-a-month subscription that unlocks `/pro/library`: a follow-along movement session and a deeper guide for each cycle phase (content in `lib/pro-content.ts`). Like the shop it runs in Stripe test mode only, so pay with `4242 4242 4242 4242`.
+Pro is a subscription, £4.99 a month or £39.99 a year (plans in `proPlans` in `lib/pro.ts`, compared at `/pro#plans`), that unlocks `/pro/library`: a follow-along movement session and a deeper guide for each cycle phase (content in `lib/pro-content.ts`). Like the shop it runs in Stripe test mode only, so pay with `4242 4242 4242 4242`.
 
 - **Set up:** needs `STRIPE_SECRET_KEY` (above), Supabase, and `supabase/pro.sql` run once, which adds the subscription columns to `users`.
 - **Who has Pro:** members whose subscription is active and paid up, plus admins, so they can see what members see. The library checks on every visit; everyone else is sent to `/pro` to subscribe.
-- **Cancelling:** members cancel or undo it from `/account`. Pro lasts until the end of the month they've paid for.
-- **Renewals and cancellations made in Stripe:** add a webhook in Stripe → Developers → Webhooks pointing at `https://<your site>/api/stripe/webhook` with the `customer.subscription.*` events, and set its signing secret as `STRIPE_WEBHOOK_SECRET` in Vercel. Without it, subscribing and cancelling from the site still work, but Pro stops a day after the first paid month unless the webhook reports the renewal.
+- **Cancelling:** members cancel or undo it from `/account`. Pro lasts until the end of the month or year they've paid for.
+- **Renewals and cancellations made in Stripe:** add a webhook in Stripe → Developers → Webhooks pointing at `https://<your site>/api/stripe/webhook` with the `customer.subscription.*` events, and set its signing secret as `STRIPE_WEBHOOK_SECRET` in Vercel. Without it, subscribing and cancelling from the site still work, but Pro stops a day after the first paid period unless the webhook reports the renewal.
 - **Videos:** to use real videos instead of the timed follow-along, put the files in `public/videos/` and set `video` on each session in `lib/pro-content.ts`.
 
 ## AI helpers

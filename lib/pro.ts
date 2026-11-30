@@ -10,7 +10,48 @@ import { stripeRequest, stripeTestKey } from "./stripe";
  * database read, never a call to Stripe.
  */
 
-export const proPrice = { amount: 499, currency: "gbp", label: "£4.99 a month" };
+export type ProPlanId = "monthly" | "yearly";
+
+export type ProPlan = {
+  id: ProPlanId;
+  name: string;
+  amount: number;
+  interval: "month" | "year";
+  price: string;
+  per: string;
+  note: string;
+};
+
+/** The two ways to pay for Pro. Both unlock exactly the same things. */
+export const proPlans: ProPlan[] = [
+  {
+    id: "monthly",
+    name: "Monthly",
+    amount: 499,
+    interval: "month",
+    price: "£4.99",
+    per: "a month",
+    note: "Try it out. Cancel any time.",
+  },
+  {
+    id: "yearly",
+    name: "Yearly",
+    amount: 3999,
+    interval: "year",
+    price: "£39.99",
+    per: "a year",
+    note: "About £3.33 a month: 4 months free.",
+  },
+];
+
+export const proCurrency = "gbp";
+
+/** Short price line for teasers and buttons. */
+export const proFromLabel = "£4.99 a month or £39.99 a year";
+
+export function getProPlan(id: unknown) {
+  return proPlans.find((plan) => plan.id === id);
+}
 
 export type Membership = {
   status: string | null;

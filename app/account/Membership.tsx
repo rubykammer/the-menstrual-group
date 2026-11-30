@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cancelSubscription, resumeSubscription } from "@/app/pro/actions";
-import { formatDate, proPrice, type ProAccess } from "@/lib/pro";
+import { formatDate, proFromLabel, type ProAccess } from "@/lib/pro";
 
 const outlineButton =
   "rounded-full border-2 border-primary-strong px-5 py-2 font-extrabold text-primary-strong hover:bg-primary-strong hover:text-on-primary";
@@ -23,13 +23,13 @@ export function Membership({ access }: { access: ProAccess }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p>
           <span className="font-bold">Free member.</span> Pro adds movement
-          sessions and deeper advice for each phase, for {proPrice.label}.
+          sessions and deeper advice for each phase, for {proFromLabel}.
         </p>
         <Link
-          href="/pro"
+          href="/pro#plans"
           className="rounded-full bg-primary-strong px-5 py-2 font-extrabold text-on-primary hover:bg-primary-hover"
         >
-          See Pro
+          See plans
         </Link>
       </div>
     );
@@ -44,7 +44,7 @@ export function Membership({ access }: { access: ProAccess }) {
         <span className="font-bold">Pro member.</span>{" "}
         {membership.cancelAtPeriodEnd
           ? `Cancelled: Pro stays until ${until}, and you won't be charged again.`
-          : `Renews on ${until} for ${proPrice.label.replace(" a month", "")}.`}
+          : `Renews on ${until}.`}
       </p>
       <div className="flex flex-wrap items-center gap-3">
         <Link

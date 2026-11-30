@@ -1,6 +1,6 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { phases } from "@/lib/cycle";
-import { proPrice } from "@/lib/pro";
+import { proFromLabel } from "@/lib/pro";
 import { proPhases, sessionMinutes } from "@/lib/pro-content";
 
 /**
@@ -24,12 +24,10 @@ export function ProTeaser() {
             mood, and when to see a doctor.
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-            <ButtonLink href="/pro" className="shrink-0 self-start px-8 whitespace-nowrap">
-              See what&rsquo;s in Pro
+            <ButtonLink href="/pro#plans" className="shrink-0 self-start px-8 whitespace-nowrap">
+              See plans
             </ButtonLink>
-            <p className="font-bold text-muted">
-              {proPrice.label}, cancel any time
-            </p>
+            <p className="font-bold text-muted">{proFromLabel}</p>
           </div>
         </div>
 

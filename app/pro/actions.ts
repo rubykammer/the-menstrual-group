@@ -8,7 +8,8 @@ import { ensureUserRow } from "@/lib/roles";
 import {
   getMembership,
   membershipIsPaid,
-  proPrice,
+  getProPlan,
+  proCurrency,
   saveSubscription,
   setCancelAtPeriodEnd,
 } from "@/lib/pro";
@@ -28,8 +29,10 @@ async function origin() {
   return `${protocol}://${host}`;
 }
 
-export async function startSubscription() {
-  const session = await requireUser("/pro");
+export async function startSubscription(formData: FormData) {
+  const plan = getProPlan(formData.get("plan"));
+  if (!plan) redirect("/pro#plans");
+  const session = await requireUser(`/pro?plan=${plan.id}#plans`);
   if (!session.email) redirect("/pro?error=google");
   if (!stripeTestKey()) redirect("/pro?error=setup");
 
@@ -41,15 +44,15 @@ export async function startSubscription() {
   const form = new URLSearchParams({
     mode: "subscription",
     success_url: `${base}/pro/welcome?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${base}/pro`,
+    cancel_url: `${base}/pro#plans`,
     client_reference_id: session.email,
     "metadata[email]": session.email,
     "subscription_data[metadata][email]": session.email,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": proPrice.currency,
-    "line_items[0][price_data][unit_amount]": String(proPrice.amount),
-    "line_items[0][price_data][recurring][interval]": "month",
-    "line_items[0][price_data][product_data][name]": "The Menstrual Group Pro",
+    "line_items[0][price_data][currency]": proCurrency,
+    "line_items[0][price_data][unit_amount]": String(plan.amount),
+    "line_items[0][price_data][recurring][interval]": plan.interval,
+    "line_items[0][price_data][product_data][name]": `The Menstrual Group Pro (${plan.name.toLowerCase()})`,
     "line_items[0][price_data][product_data][description]":
       "Movement sessions and deeper advice for every phase of your cycle",
   });
@@ -75,7 +78,7 @@ async function changeCancellation(cancel: boolean) {
   revalidatePath("/account");
 }
 
-/** Pro stays until the end of the month they've paid for, then stops. */
+/** Pro stays until the end of the month or year they've paid for, then stops. */
 export async function cancelSubscription() {
   await changeCancellation(true);
 }

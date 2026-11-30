@@ -127,6 +127,21 @@ export function Quiz({ quiz }: { quiz: QuizData }) {
             Try again
           </button>
         </div>
+        <div className="mt-8 flex flex-col gap-4 rounded-card bg-peach p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <p className="font-extrabold text-primary-strong">Want to go further?</p>
+            <p className="mt-1">
+              Pro has a movement session and a deeper guide for every phase,
+              from £3.33 a month.
+            </p>
+          </div>
+          <Link
+            href="/pro#plans"
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-primary-strong px-6 py-3 font-extrabold whitespace-nowrap text-on-primary transition-colors duration-200 hover:bg-primary-hover"
+          >
+            See plans
+          </Link>
+        </div>
         <ShareResult
           quiz={quiz.slug}
           title={quiz.title}
