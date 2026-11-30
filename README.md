@@ -40,6 +40,16 @@ Your article. Use `##` headings to fill the "In this article" list, and a `>` bl
 - **Without a Stripe key**, checkout is our own pretend form at `/shop/checkout`. It only accepts Stripe's test card numbers (`4242 4242 4242 4242` succeeds, `4000 0000 0000 0002` is declined) and saves nothing.
 - **With a Stripe test key**, checkout goes to real Stripe Checkout in test mode. Create a free Stripe account, open [your test API keys](https://dashboard.stripe.com/test/apikeys), and set the secret key as `STRIPE_SECRET_KEY` in `.env.local` (and in Vercel for the live site). Only keys starting `sk_test_` are used; live keys are ignored, so the shop can't take a real payment. Test orders show up in Stripe's dashboard under Payments, with test mode on.
 
+## Pro membership
+
+Pro is a £4.99-a-month subscription that unlocks `/pro/library`: a follow-along movement session and a deeper guide for each cycle phase (content in `lib/pro-content.ts`). Like the shop it runs in Stripe test mode only, so pay with `4242 4242 4242 4242`.
+
+- **Set up:** needs `STRIPE_SECRET_KEY` (above), Supabase, and `supabase/pro.sql` run once, which adds the subscription columns to `users`.
+- **Who has Pro:** members whose subscription is active and paid up, plus admins, so they can see what members see. The library checks on every visit; everyone else is sent to `/pro` to subscribe.
+- **Cancelling:** members cancel or undo it from `/account`. Pro lasts until the end of the month they've paid for.
+- **Renewals and cancellations made in Stripe:** add a webhook in Stripe → Developers → Webhooks pointing at `https://<your site>/api/stripe/webhook` with the `customer.subscription.*` events, and set its signing secret as `STRIPE_WEBHOOK_SECRET` in Vercel. Without it, subscribing and cancelling from the site still work, but Pro stops a day after the first paid month unless the webhook reports the renewal.
+- **Videos:** to use real videos instead of the timed follow-along, put the files in `public/videos/` and set `video` on each session in `lib/pro-content.ts`.
+
 ## AI helpers
 
 Both use Google's Gemini API (free tier). Set `GEMINI_API_KEY` in your host's environment variables or `.env.local`; until then each says it isn't set up. Shared settings, such as the models tried in order, live in `lib/gemini.ts`.

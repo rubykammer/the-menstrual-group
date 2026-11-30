@@ -31,5 +31,11 @@ export function proxy(request: NextRequest) {
 // pages, assets and share images are served without running the proxy.
 // Matchers must be written out here: Next.js reads them at build time.
 export const config = {
-  matcher: ["/admin/:path*", "/account/:path*", "/forum/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/account/:path*",
+    "/forum/:path*",
+    "/pro/library/:path*",
+    "/pro/welcome/:path*",
+  ],
 };

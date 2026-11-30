@@ -35,6 +35,8 @@ export const protectedPaths: { prefix: string; role: Role }[] = [
   { prefix: "/admin", role: "admin" },
   { prefix: "/account", role: "member" },
   { prefix: "/forum", role: "member" },
+  { prefix: "/pro/library", role: "member" },
+  { prefix: "/pro/welcome", role: "member" },
 ];
 
 /** Where visitors sign in, so they're never sent there in a loop. */

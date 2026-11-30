@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { signOut } from "@/app/actions/auth";
 import { requireUser } from "@/lib/auth";
+import { proAccess } from "@/lib/pro";
 import { getProfile } from "@/lib/profile";
+import { Membership } from "./Membership";
 import { ProfileForm } from "./ProfileForm";
 
 export const metadata: Metadata = {
@@ -13,7 +15,10 @@ export const metadata: Metadata = {
 export default async function AccountPage() {
   const session = await requireUser("/account");
   const isAdmin = session.role === "admin";
-  const profile = session.email ? await getProfile(session.email) : null;
+  const [profile, access] = await Promise.all([
+    session.email ? getProfile(session.email) : null,
+    proAccess(session),
+  ]);
 
   return (
     <div className="max-w-xl">
@@ -44,6 +49,18 @@ export default async function AccountPage() {
         {profile?.status === "ok" && session.email && (
           <ProfileForm profile={profile.profile} email={session.email} />
         )}
+      </section>
+
+      <section
+        aria-labelledby="membership-heading"
+        className="mt-8 rounded-card bg-surface p-6 shadow-soft"
+      >
+        <h2 id="membership-heading" className="text-2xl">
+          Membership
+        </h2>
+        <div className="mt-3">
+          <Membership access={access} />
+        </div>
       </section>
 
       <section
