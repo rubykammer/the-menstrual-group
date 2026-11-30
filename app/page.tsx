@@ -7,6 +7,7 @@ import { CycleExplorer } from "@/components/CycleExplorer";
 import { CycleRing } from "@/components/CycleRing";
 import { MythList } from "@/components/MythList";
 import { PostCard } from "@/components/PostCard";
+import { ProTeaser } from "@/components/ProTeaser";
 import { QuizCtas } from "@/components/QuizCtas";
 import { doorScenes } from "@/components/illustrations/scenes";
 import { getAllPosts } from "@/lib/posts";
@@ -75,6 +76,16 @@ export default function Home() {
       />
       <section className="page-width grid items-center gap-10 pt-12 pb-16 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-20 lg:pb-24">
         <div>
+          <Link
+            href="/pro"
+            className="mb-5 inline-flex items-center gap-2 rounded-full bg-peach px-4 py-1.5 font-extrabold text-primary-strong transition-transform duration-200 motion-safe:hover:-translate-y-0.5"
+          >
+            <span className="rounded-full bg-primary-strong px-2 py-0.5 text-xs text-on-primary">
+              New
+            </span>
+            Pro: movement sessions for every phase
+            <span aria-hidden="true">→</span>
+          </Link>
           <h1 className="text-[2.625rem] min-[375px]:text-5xl sm:text-6xl lg:text-7xl">
             Periods are <span className="text-primary">everyone&rsquo;s</span>{" "}
             conversation.
@@ -209,6 +220,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ProTeaser />
 
       <section
         id="myths"

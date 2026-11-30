@@ -1,7 +1,9 @@
 /**
  * What Pro members get at /pro/library: a follow-along movement session and a
- * deeper guide for each phase of the cycle. Only that page, which checks for
- * Pro first, should import this, so none of it reaches anyone else's browser.
+ * deeper guide for each phase of the cycle. Only server code imports this:
+ * the library, which checks for Pro first, and the home page's ProTeaser,
+ * which shows titles and lengths only. Keep it out of client components so
+ * the moves and guides never reach anyone else's browser.
  *
  * Each session can have a video: put the file in public/videos/ and set
  * `video` to its path (e.g. "/videos/menstruation.mp4"). Without one, the
