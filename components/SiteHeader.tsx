@@ -8,16 +8,9 @@ import { Avatar } from "./Avatar";
 import { BagButton } from "./BagButton";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
+import { PROFILE_UPDATED, refreshMe, useMe } from "./useMe";
 
-/** Fired by the profile form after saving, so the header photo updates. */
-export const PROFILE_UPDATED = "tmg:profile-updated";
-
-type Me = {
-  signedIn: boolean;
-  name?: string;
-  avatarUrl?: string | null;
-  isAdmin?: boolean;
-};
+export { PROFILE_UPDATED };
 
 // Only admins see the Admin link (others go to /admin/login by URL).
 const adminLink = { href: "/admin", label: "Admin" };
@@ -39,24 +32,15 @@ export function SiteHeader() {
   const menuButton = useRef<HTMLButtonElement>(null);
   const groupButtons = useRef<Record<string, HTMLButtonElement | null>>({});
   const groupItems = useRef<Record<string, HTMLLIElement | null>>({});
-  const [me, setMe] = useState<Me | null>(null);
+  const me = useMe();
 
   // Pages are the same for everyone, so ask who's signed in to show their
   // photo on the account button. Again after moving page (signing in or out
   // changes the page) and after the profile is saved.
   useEffect(() => {
-    const controller = new AbortController();
-    const load = () =>
-      fetch("/api/me", { signal: controller.signal })
-        .then((response) => response.json())
-        .then((data: Me) => setMe(data))
-        .catch(() => {});
-    load();
-    window.addEventListener(PROFILE_UPDATED, load);
-    return () => {
-      controller.abort();
-      window.removeEventListener(PROFILE_UPDATED, load);
-    };
+    refreshMe();
+    window.addEventListener(PROFILE_UPDATED, refreshMe);
+    return () => window.removeEventListener(PROFILE_UPDATED, refreshMe);
   }, [pathname]);
 
   // Close both menus when the page changes

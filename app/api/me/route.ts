@@ -1,11 +1,13 @@
 import { NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
+import { proAccess } from "@/lib/pro";
 import { getProfile } from "@/lib/profile";
 
 /**
  * Who's signed in, for the header's account button: just a name, photo and
- * whether they're an admin (to show the Admin link), never the email. Pages
- * are the same for everyone, so the header asks here.
+ * whether they're an admin (to show the Admin link) or a Pro member (so the
+ * footer stops offering plans), never the email. Pages are the same for
+ * everyone, so the header asks here.
  */
 export async function GET() {
   const headers = { "Cache-Control": "private, no-store" };
@@ -14,15 +16,22 @@ export async function GET() {
 
   let name = "";
   let avatarUrl: string | null = null;
-  if (session.email) {
-    const profile = await getProfile(session.email);
-    if (profile.status === "ok") {
-      name = profile.profile.displayName;
-      avatarUrl = profile.profile.avatarUrl;
-    }
+  const [profile, access] = await Promise.all([
+    session.email ? getProfile(session.email) : null,
+    proAccess(session),
+  ]);
+  if (profile?.status === "ok") {
+    name = profile.profile.displayName;
+    avatarUrl = profile.profile.avatarUrl;
   }
   return NextResponse.json(
-    { signedIn: true, name, avatarUrl, isAdmin: session.role === "admin" },
+    {
+      signedIn: true,
+      name,
+      avatarUrl,
+      isAdmin: session.role === "admin",
+      isPro: access.kind === "pro",
+    },
     { headers },
   );
 }
