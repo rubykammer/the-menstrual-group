@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
+import { comparisons } from "@/lib/comparisons";
 import { products } from "@/lib/products";
 import { pageMetadata } from "@/lib/seo";
 
@@ -25,6 +26,12 @@ export default function ProductsPage() {
           flow and your day. Lots of people use more than one. Here&apos;s how
           each works, and the honest pros and cons.
         </p>
+        <Link
+          href="/best-period-product"
+          className="mt-6 inline-block rounded-full bg-primary-strong px-6 py-3 font-extrabold text-on-primary hover:bg-primary-hover"
+        >
+          Which one is best for me?
+        </Link>
       </header>
 
       <section aria-labelledby="products-heading" className="page-width mt-12">
@@ -84,6 +91,24 @@ export default function ProductsPage() {
           regularly soak through a pad or tampon every hour or two, talk to a
           doctor: it could be a heavy period worth checking.
         </p>
+      </section>
+
+      <section aria-labelledby="versus-heading" className="page-width mt-16">
+        <h2 id="versus-heading" className="reveal text-3xl sm:text-4xl">
+          Stuck between two?
+        </h2>
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {comparisons.map((comparison) => (
+            <li key={comparison.slug}>
+              <Link
+                href={`/compare/${comparison.slug}`}
+                className="reveal block h-full rounded-card bg-surface p-5 font-extrabold shadow-soft transition-colors duration-200 hover:text-primary-strong"
+              >
+                {comparison.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="page-width mt-16 mb-16">

@@ -84,3 +84,16 @@ export function breadcrumbs(trail: { name: string; path: string }[]) {
     ),
   };
 }
+
+/** A schema.org FAQ, so search results can show the questions. */
+export function faqPage(faqs: { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+}

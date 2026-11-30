@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { comparisons } from "@/lib/comparisons";
 import { getAllPosts, getPostsByTopic } from "@/lib/posts";
 import { products } from "@/lib/products";
 import { quizzes } from "@/lib/quizzes";
@@ -57,6 +58,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/products", { priority: 0.8, changeFrequency: "monthly" }),
     ...products.map((product) =>
       entry(`/products/${product.slug}`, {
+        priority: 0.7,
+        changeFrequency: "monthly",
+      }),
+    ),
+    entry("/best-period-product", {
+      priority: 0.8,
+      changeFrequency: "monthly",
+    }),
+    entry("/compare", { priority: 0.7, changeFrequency: "monthly" }),
+    ...comparisons.map((comparison) =>
+      entry(`/compare/${comparison.slug}`, {
         priority: 0.7,
         changeFrequency: "monthly",
       }),

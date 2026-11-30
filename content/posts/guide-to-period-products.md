@@ -40,6 +40,10 @@ These are flexible cups that collect blood, and many are reusable for years, whi
 
 These look like normal underwear, with absorbent layers built in. They're comfortable, and good for overnight or as backup, although a heavy flow may need something extra.
 
+## Still deciding?
+
+See [which period product might be best for you](/best-period-product), or compare two side by side: [menstrual cup vs tampons](/compare/menstrual-cup-vs-tampons), [cup vs disc](/compare/menstrual-cup-vs-menstrual-disc), [period underwear vs pads](/compare/period-underwear-vs-pads) and [tampons vs pads](/compare/tampons-vs-pads).
+
 ## A word on toxic shock syndrome
 
 Toxic shock syndrome (TSS) is a rare but serious infection that can occur when using a tampon or menstrual cup. It develops quickly. Symptoms can include a sudden high temperature, vomiting, a sunburn-like rash, and feeling dizzy or confused.

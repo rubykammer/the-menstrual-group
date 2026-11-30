@@ -1,3 +1,4 @@
+import { comparisons, situations } from "./comparisons";
 import { phases } from "./cycle";
 import { myths } from "./myths";
 import {
@@ -71,6 +72,26 @@ export function getSitePages(): SitePage[] {
         ...quiz.questions.map((q) =>
           [q.question, ...q.options, q.explanation].join(" "),
         ),
+      ].join(" "),
+    })),
+    {
+      href: "/best-period-product",
+      kind: "Guide",
+      title: "What's the best period product for you?",
+      description:
+        "Honest picks for first periods, heavy flow, swimming, sleep, sensitive skin and saving money.",
+      body: situations.map((s) => `${s.heading} ${s.body}`).join(" "),
+    },
+    ...comparisons.map((c) => ({
+      href: `/compare/${c.slug}`,
+      kind: "Guide" as const,
+      title: c.title,
+      description: c.shortAnswer,
+      body: [
+        c.intro,
+        ...c.rows.map((r) => `${r.label} ${r.a} ${r.b}`),
+        ...c.sections.flatMap((section) => [section.heading, ...section.body]),
+        ...c.faqs.map((f) => `${f.question} ${f.answer}`),
       ].join(" "),
     })),
     {
