@@ -226,7 +226,11 @@ export default async function ProPage({ searchParams }: PageProps<"/pro">) {
               This is a demo in Stripe test mode: no real money is taken. Pay
               with the test card 4242 4242 4242 4242, any future date and any
               CVC. Cancel any time from your account; Pro stays until the end
-              of the period you&apos;ve paid for.
+              of the period you&apos;ve paid for. See the{" "}
+              <Link href="/terms#pro" className="font-bold underline">
+                Pro terms
+              </Link>
+              .
             </p>
           </>
         )}

@@ -63,9 +63,14 @@ export function SiteFooter() {
               emergency number.
             </p>
             <div className="mt-3 flex items-center justify-between gap-4">
-              <Link href="/privacy" className="footer-link">
-                Privacy policy
-              </Link>
+              <div className="flex flex-wrap gap-x-5">
+                <Link href="/privacy" className="footer-link">
+                  Privacy policy
+                </Link>
+                <Link href="/terms" className="footer-link">
+                  Terms of use
+                </Link>
+              </div>
               {/* Moved here from the header to keep it calm; phones also
                   have it in the menu */}
               <div className="flex items-center gap-1 font-bold text-foreground">

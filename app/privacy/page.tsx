@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CookieChoice } from "@/components/CookieConsent";
 import { pageMetadata } from "@/lib/seo";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
@@ -9,7 +11,15 @@ export const metadata: Metadata = pageMetadata({
   path: "/privacy",
 });
 
-const updated = "24 November 2026";
+const updated = "30 November 2026";
+
+function Email() {
+  return (
+    <a href={`mailto:${site.contactEmail}`} className="font-bold text-primary-strong underline">
+      {site.contactEmail}
+    </a>
+  );
+}
 
 export default function PrivacyPage() {
   return (
@@ -23,6 +33,15 @@ export default function PrivacyPage() {
         <p className="mt-3 text-sm text-muted">Last updated {updated}</p>
 
         <section className="mt-12">
+          <h2 className="text-2xl sm:text-3xl">Who we are</h2>
+          <p className="mt-3 text-lg">
+            {site.name} is run from the UK, and we&apos;re responsible for the
+            personal data described here. Questions or requests go to{" "}
+            <Email />.
+          </p>
+        </section>
+
+        <section className="mt-12">
           <h2 className="text-2xl sm:text-3xl">Cookies and local storage</h2>
           <ul className="mt-3 list-disc space-y-3 pl-6 text-lg">
             <li>
@@ -34,6 +53,11 @@ export default function PrivacyPage() {
               <code>tmg_admin_oauth</code>): keep you signed in for up to 30
               days, only if you sign in. They&apos;re needed for your account to
               work, so they don&apos;t depend on your cookie choice.
+            </li>
+            <li>
+              <strong>Shopping bag</strong>: what&apos;s in your bag is kept in
+              your browser until you check out or empty it. It never leaves
+              your device until you order.
             </li>
             <li>
               <strong>Theme</strong>: if you switch between light and dark mode,
@@ -63,6 +87,22 @@ export default function PrivacyPage() {
             articles and products, quiz results, and forum posts. Forum posts
             and your profile name and photo are visible to other signed-in
             members.
+          </p>
+        </section>
+
+        <section id="payments" className="mt-12 scroll-mt-24">
+          <h2 className="text-2xl sm:text-3xl">Pro and shop payments</h2>
+          <p className="mt-3 text-lg">
+            Payments are handled by Stripe. You type your card details on
+            Stripe&apos;s own page, so we never see or store your card number.
+            Stripe tells us whether a payment worked.
+          </p>
+          <p className="mt-3 text-lg">
+            For Pro, we keep your email address, which plan you&apos;re on, and
+            when it renews or ends, so we know to unlock the Pro library. For
+            shop orders, we keep your name, email, delivery address and what
+            you ordered, so we can send it and handle returns. We keep order
+            and payment records for six years, as UK tax law requires.
           </p>
         </section>
 
@@ -102,8 +142,41 @@ export default function PrivacyPage() {
           <p className="mt-3 text-lg">
             The site runs on Vercel, and account, forum and newsletter data is
             stored with Supabase. Google handles sign-in and writes
-            AuntFlo&apos;s replies. Apart from AuntFlo chats (see above), each
+            AuntFlo&apos;s replies, and Stripe handles payments. Some of these
+            companies store data outside the UK, under the safeguards UK law
+            requires. Apart from AuntFlo chats (see above), each
             processes data only to provide its service to us.
+          </p>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl sm:text-3xl">Why we&apos;re allowed to use it</h2>
+          <ul className="mt-3 list-disc space-y-3 pl-6 text-lg">
+            <li>
+              <strong>To give you what you asked for</strong>: your account,
+              Pro, shop orders and the newsletter.
+            </li>
+            <li>
+              <strong>Your consent</strong>: analytics, which you can turn off
+              above at any time.
+            </li>
+            <li>
+              <strong>Keeping the site safe</strong>: sign-in cookies, limits on
+              AuntFlo, and removing harmful forum posts.
+            </li>
+            <li>
+              <strong>The law</strong>: keeping order and payment records.
+            </li>
+          </ul>
+        </section>
+
+        <section className="mt-12">
+          <h2 className="text-2xl sm:text-3xl">How long we keep it</h2>
+          <p className="mt-3 text-lg">
+            Your account, saved items, quiz results and forum posts stay until
+            you delete them or ask us to delete your account. Newsletter
+            addresses go when you unsubscribe. Order and payment records are
+            kept for six years, then deleted.
           </p>
         </section>
 
@@ -111,8 +184,25 @@ export default function PrivacyPage() {
           <h2 className="text-2xl sm:text-3xl">Your rights</h2>
           <p className="mt-3 text-lg">
             You can ask to see, correct or delete the information we hold about
-            you at any time, and you can change your cookie choice above
-            whenever you like.
+            you, ask us to stop using it, or ask for a copy to take elsewhere.
+            Email <Email /> and we&apos;ll reply within a month. You can
+            change your cookie choice above whenever you like.
+          </p>
+          <p className="mt-3 text-lg">
+            If you&apos;re unhappy with how we&apos;ve handled your data,
+            please tell us first. You can also complain to the Information
+            Commissioner&apos;s Office at{" "}
+            <a href="https://ico.org.uk/make-a-complaint/" className="font-bold text-primary-strong underline">
+              ico.org.uk
+            </a>
+            .
+          </p>
+          <p className="mt-3 text-lg">
+            For the rules on using the site, see our{" "}
+            <Link href="/terms" className="font-bold text-primary-strong underline">
+              terms of use
+            </Link>
+            .
           </p>
         </section>
       </div>

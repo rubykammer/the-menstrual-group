@@ -17,6 +17,8 @@ export const site = {
   description:
     "Clear, practical guidance on menstrual cycles: how they work, how to handle them, and how to support someone who has one.",
   url: siteUrl(),
+  /** Shown on the legal pages for privacy requests, refunds and complaints. */
+  contactEmail: "hello@themenstrualgroup.com",
 };
 
 /** Every main page, in the order the footer lists them. */
