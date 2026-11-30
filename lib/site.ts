@@ -36,6 +36,12 @@ export const navLinks = [
   { href: "/about", label: "About" },
 ];
 
+/** The legal pages, under their own heading in the footer. */
+export const legalLinks = [
+  { href: "/privacy", label: "Privacy policy" },
+  { href: "/terms", label: "Terms of use" },
+];
+
 export type NavLink = { href: string; label: string };
 export type NavGroup = { id: string; label: string; links: NavLink[] };
 export type NavItem = NavLink | NavGroup;

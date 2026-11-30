@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { navLinks, site, topics } from "@/lib/site";
+import { legalLinks, navLinks, site, topics } from "@/lib/site";
 import { Logo } from "./Logo";
 import { NewsletterSignup } from "./NewsletterSignup";
 import { ProBand } from "./ProBand";
@@ -35,23 +35,40 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <nav aria-label="Topics">
-            <h2 className="font-sans text-sm font-extrabold tracking-wide uppercase">
-              Topics
-            </h2>
-            <ul className="mt-2">
-              {topics.map((topic) => (
-                <li key={topic.slug}>
-                  <Link
-                    href={`/blog/topic/${topic.slug}`}
-                    className="footer-link"
-                  >
-                    {topic.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+          <div className="space-y-10">
+            <nav aria-label="Topics">
+              <h2 className="font-sans text-sm font-extrabold tracking-wide uppercase">
+                Topics
+              </h2>
+              <ul className="mt-2">
+                {topics.map((topic) => (
+                  <li key={topic.slug}>
+                    <Link
+                      href={`/blog/topic/${topic.slug}`}
+                      className="footer-link"
+                    >
+                      {topic.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <nav aria-label="Legal">
+              <h2 className="font-sans text-sm font-extrabold tracking-wide uppercase">
+                Legal
+              </h2>
+              <ul className="mt-2">
+                {legalLinks.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="footer-link">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
 
         <div className="border-t border-line">
@@ -63,14 +80,9 @@ export function SiteFooter() {
               emergency number.
             </p>
             <div className="mt-3 flex items-center justify-between gap-4">
-              <div className="flex flex-wrap gap-x-5">
-                <Link href="/privacy" className="footer-link">
-                  Privacy policy
-                </Link>
-                <Link href="/terms" className="footer-link">
-                  Terms of use
-                </Link>
-              </div>
+              <p>
+                &copy; {new Date().getFullYear()} {site.name}
+              </p>
               {/* Moved here from the header to keep it calm; phones also
                   have it in the menu */}
               <div className="flex items-center gap-1 font-bold text-foreground">
