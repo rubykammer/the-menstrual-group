@@ -62,20 +62,22 @@ export default function YourCyclePage() {
                 key={phase.id}
                 className="reveal grid gap-1 py-5 md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8"
               >
-                <h3 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xl">
+                <div>
+                  <h3 className="flex items-center gap-3 text-xl">
+                    <span
+                      className="size-4 shrink-0 rounded-full"
+                      style={{ backgroundColor: phase.color }}
+                      aria-hidden="true"
+                    />
+                    {phase.name}
+                  </h3>
                   <span
-                    className="size-4 shrink-0 rounded-full"
-                    style={{ backgroundColor: phase.color }}
-                    aria-hidden="true"
-                  />
-                  {phase.name}
-                  <span
-                    className="rounded-full px-2.5 py-0.5 font-sans text-sm font-extrabold"
+                    className="mt-1.5 ml-7 inline-block rounded-full px-2.5 py-0.5 text-sm font-extrabold"
                     style={{ backgroundColor: phase.tint, color: phase.strong }}
                   >
                     {phase.days}
                   </span>
-                </h3>
+                </div>
                 <p>{phase.forYou}</p>
               </li>
             ))}
