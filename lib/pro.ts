@@ -53,6 +53,77 @@ export function getProPlan(id: unknown) {
   return proPlans.find((plan) => plan.id === id);
 }
 
+// ---- The Pro product in Stripe ----
+
+/**
+ * Pro is one Stripe product with a price per plan, so every subscriber shows
+ * up under the same product in Stripe's dashboard. Stripe lets us pick the
+ * product's id, and each price carries a lookup key, so both are found again
+ * by name rather than stored anywhere.
+ */
+export const proProductId = "tmg_pro";
+const proProduct = {
+  name: "The Menstrual Group Pro",
+  description: "Movement sessions and deeper advice for every phase of your cycle",
+};
+
+export function proLookupKey(plan: ProPlan) {
+  return `tmg_pro_${plan.id}`;
+}
+
+type StripePrice = {
+  id: string;
+  unit_amount: number | null;
+  currency: string;
+  recurring: { interval: string } | null;
+};
+
+async function ensureProProduct() {
+  const existing = await stripeRequest<{ id: string }>(`products/${proProductId}`);
+  if (existing) return;
+  await stripeRequest("products", {
+    method: "POST",
+    body: new URLSearchParams({ id: proProductId, ...proProduct }),
+  });
+}
+
+/**
+ * The Stripe price id for a plan. Creates the Pro product and the price the
+ * first time. If the plan's amount changes in proPlans, makes a new price and
+ * moves the lookup key onto it: existing subscribers keep the old price,
+ * new ones get the new one. Null if Stripe isn't set up or can't be reached.
+ */
+export async function proPriceId(plan: ProPlan) {
+  const lookupKey = proLookupKey(plan);
+  const query = new URLSearchParams({ "lookup_keys[]": lookupKey, active: "true" });
+  const found = await stripeRequest<{ data: StripePrice[] }>(`prices?${query}`);
+  if (!found) return null;
+  const current = found.data[0];
+  if (
+    current &&
+    current.unit_amount === plan.amount &&
+    current.currency === proCurrency &&
+    current.recurring?.interval === plan.interval
+  ) {
+    return current.id;
+  }
+
+  await ensureProProduct();
+  const created = await stripeRequest<StripePrice>("prices", {
+    method: "POST",
+    body: new URLSearchParams({
+      product: proProductId,
+      currency: proCurrency,
+      unit_amount: String(plan.amount),
+      "recurring[interval]": plan.interval,
+      lookup_key: lookupKey,
+      transfer_lookup_key: "true",
+      nickname: `Pro ${plan.name.toLowerCase()}`,
+    }),
+  });
+  return created?.id ?? null;
+}
+
 export type Membership = {
   status: string | null;
   periodEnd: string | null;

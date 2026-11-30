@@ -9,7 +9,7 @@ import {
   getMembership,
   membershipIsPaid,
   getProPlan,
-  proCurrency,
+  proPriceId,
   saveSubscription,
   setCancelAtPeriodEnd,
 } from "@/lib/pro";
@@ -40,6 +40,9 @@ export async function startSubscription(formData: FormData) {
   if (membershipIsPaid(membership)) redirect("/pro/library");
   await ensureUserRow(session.email);
 
+  const price = await proPriceId(plan);
+  if (!price) redirect("/pro?error=stripe");
+
   const base = await origin();
   const form = new URLSearchParams({
     mode: "subscription",
@@ -49,12 +52,8 @@ export async function startSubscription(formData: FormData) {
     "metadata[email]": session.email,
     "subscription_data[metadata][email]": session.email,
     "line_items[0][quantity]": "1",
-    "line_items[0][price_data][currency]": proCurrency,
-    "line_items[0][price_data][unit_amount]": String(plan.amount),
-    "line_items[0][price_data][recurring][interval]": plan.interval,
-    "line_items[0][price_data][product_data][name]": `The Menstrual Group Pro (${plan.name.toLowerCase()})`,
-    "line_items[0][price_data][product_data][description]":
-      "Movement sessions and deeper advice for every phase of your cycle",
+    "line_items[0][price]": price,
+    "subscription_data[metadata][plan]": plan.id,
   });
   // Reuse their Stripe customer if they've subscribed before
   if (membership?.customerId) form.set("customer", membership.customerId);
