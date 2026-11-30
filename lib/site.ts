@@ -43,8 +43,10 @@ export function isNavGroup(item: NavItem): item is NavGroup {
 }
 
 /**
- * The header menu: seven choices, built around who you are first (someone
- * with a cycle, or someone supporting them), then reading and community.
+ * The header menu: five choices, built around who you are first (someone
+ * with a cycle, or someone supporting them), then reading, shopping and
+ * community. Pro has its own button beside it, and About lives in the footer
+ * (and at the end of the phone menu).
  */
 export const mainNav: NavItem[] = [
   { href: "/your-cycle", label: "Your cycle" },
@@ -68,9 +70,10 @@ export const mainNav: NavItem[] = [
   },
   { href: "/shop", label: "Shop" },
   { href: "/forum", label: "Forum" },
-  { href: "/pro", label: "Pro" },
-  { href: "/about", label: "About" },
 ];
+
+export const proLink: NavLink = { href: "/pro", label: "Pro" };
+export const aboutLink: NavLink = { href: "/about", label: "About" };
 
 export const topics = [
   {

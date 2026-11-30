@@ -3,6 +3,7 @@ import { navLinks, site, topics } from "@/lib/site";
 import { Logo } from "./Logo";
 import { NewsletterSignup } from "./NewsletterSignup";
 import { ProBand } from "./ProBand";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function SiteFooter() {
   return (
@@ -61,11 +62,17 @@ export function SiteFooter() {
               a healthcare professional. In an emergency, call your local
               emergency number.
             </p>
-            <p className="mt-3">
+            <div className="mt-3 flex items-center justify-between gap-4">
               <Link href="/privacy" className="footer-link">
                 Privacy policy
               </Link>
-            </p>
+              {/* Moved here from the header to keep it calm; phones also
+                  have it in the menu */}
+              <div className="flex items-center gap-1 font-bold text-foreground">
+                Theme
+                <ThemeToggle />
+              </div>
+            </div>
           </div>
         </div>
       </footer>

@@ -3,7 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef, useState } from "react";
-import { isNavGroup, mainNav, type NavGroup, type NavLink } from "@/lib/site";
+import {
+  aboutLink,
+  isNavGroup,
+  mainNav,
+  proLink,
+  type NavGroup,
+  type NavLink,
+} from "@/lib/site";
 import { Avatar } from "./Avatar";
 import { BagButton } from "./BagButton";
 import { Logo } from "./Logo";
@@ -19,7 +26,7 @@ const adminLink = { href: "/admin", label: "Admin" };
 const showAdminLink = false;
 
 const pill =
-  "rounded-full px-3 py-2 font-bold xl:px-4 whitespace-nowrap transition-colors duration-200 hover:bg-peach hover:text-primary-strong aria-[current=page]:bg-peach aria-[current=page]:text-primary-strong";
+  "rounded-full px-2.5 py-2 font-bold xl:px-4 whitespace-nowrap transition-colors duration-200 hover:bg-peach hover:text-primary-strong aria-[current=page]:bg-peach aria-[current=page]:text-primary-strong";
 // 40px on phones so the logo and three buttons fit a 360px screen
 const iconButton =
   "flex size-10 items-center justify-center rounded-full transition-colors duration-200 hover:bg-peach hover:text-primary-strong aria-[current=page]:bg-peach aria-[current=page]:text-primary-strong sm:size-11";
@@ -195,6 +202,14 @@ export function SiteHeader() {
 
         <div className="flex items-center sm:gap-1">
           <Link
+            href={proLink.href}
+            aria-current={isCurrent(proLink.href) ? "page" : undefined}
+            // A button of its own, so the paid plan stands apart from reading
+            className="mr-1 hidden h-10 items-center rounded-full border-2 border-primary-strong px-4 font-extrabold whitespace-nowrap text-primary-strong transition-colors duration-200 hover:bg-primary-strong hover:text-on-primary aria-[current=page]:bg-primary-strong aria-[current=page]:text-on-primary lg:flex"
+          >
+            {proLink.label}
+          </Link>
+          <Link
             href="/search"
             title="Search"
             aria-current={isCurrent("/search") ? "page" : undefined}
@@ -271,9 +286,6 @@ export function SiteHeader() {
               </svg>
             )}
           </Link>
-          <div className="hidden sm:block">
-            <ThemeToggle />
-          </div>
           <button
             ref={menuButton}
             type="button"
@@ -316,7 +328,9 @@ export function SiteHeader() {
                   <p className="px-4 pt-3 pb-1 text-sm font-extrabold tracking-wide text-muted uppercase">
                     {item.label}
                   </p>
-                  <ul className="flex flex-col gap-1">{item.links.map(mobileLink)}</ul>
+                  <ul className="flex flex-col gap-1">
+                    {item.links.map(mobileLink)}
+                  </ul>
                 </li>
               );
             }
@@ -324,15 +338,21 @@ export function SiteHeader() {
             const previous = mainNav[index - 1];
             return previous && isNavGroup(previous) ? (
               <Fragment key={item.href}>
-                <li aria-hidden="true" className="mx-4 my-2 border-t border-line" />
+                <li
+                  aria-hidden="true"
+                  className="mx-4 my-2 border-t border-line"
+                />
                 {mobileLink(item)}
               </Fragment>
             ) : (
               mobileLink(item)
             );
           })}
+          <li aria-hidden="true" className="mx-4 my-2 border-t border-line" />
+          {mobileLink(proLink)}
+          {mobileLink(aboutLink)}
           {showAdminLink && me?.isAdmin && mobileLink(adminLink)}
-          <li className="flex items-center justify-between rounded-2xl px-4 py-1 sm:hidden">
+          <li className="flex items-center justify-between rounded-2xl px-4 py-1">
             <span className="text-lg font-bold">Theme</span>
             <ThemeToggle />
           </li>
