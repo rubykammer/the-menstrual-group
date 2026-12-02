@@ -119,10 +119,11 @@ export default function PrivacyPage() {
         <section className="mt-12">
           <h2 className="text-2xl sm:text-3xl">The newsletter</h2>
           <p className="mt-3 text-lg">
-            If you sign up, we store your email address and may pass it to
-            Buttondown, the service that sends the newsletter, along with your
-            IP address for its spam check. Every email has a link to
-            unsubscribe.
+            If you sign up, we store your email address and pass it to Resend,
+            the service that sends our welcome email and newsletter. We may
+            also pass it to Buttondown, along with your IP address for its spam
+            check. You can unsubscribe at any time by replying to any of our
+            emails.
           </p>
         </section>
 
@@ -152,7 +153,7 @@ export default function PrivacyPage() {
           <p className="mt-3 text-lg">
             The site runs on Vercel, and account, forum and newsletter data is
             stored with Supabase. Google handles sign-in and writes
-            AuntFlo&apos;s replies, and Stripe handles payments. Some of these
+            AuntFlo&apos;s replies, Stripe handles payments, and Resend sends our emails. Some of these
             companies store data outside the UK, under the safeguards UK law
             requires. Apart from AuntFlo chats (see above), each
             processes data only to provide its service to us.

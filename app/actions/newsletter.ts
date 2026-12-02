@@ -2,8 +2,10 @@
 
 import { createClient } from "@supabase/supabase-js";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { isValidEmail } from "@/lib/email";
 import { trackServer } from "@/lib/track-server";
+import { sendWelcomeEmail } from "@/lib/welcome-email";
 
 export type SignupState = {
   status: "idle" | "success" | "error";
@@ -75,6 +77,9 @@ export async function subscribe(
       console.error("Newsletter signup failed to save:", error.message);
       return failed;
     }
+    // Welcome new subscribers through Resend, after the form has its answer, so
+    // a slow send never holds it up. Repeats of an address get nothing.
+    if (!error) after(() => sendWelcomeEmail(email));
     if (!apiKey) {
       // Only new addresses count, not repeats of one already on the list.
       if (!error) await trackServer("Newsletter Signup");
