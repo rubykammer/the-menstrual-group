@@ -25,15 +25,20 @@ export type PhaseGuide = {
   sections: { heading: string; points: string[] }[];
 };
 
+/** A longer follow-along from YouTube, shown under the timed session. */
+export type YouTubeSession = { id: string; title: string; creator: string };
+
 export type ProPhase = {
   phaseId: string;
   session: MovementSession;
+  youtube?: YouTubeSession;
   guide: PhaseGuide;
 };
 
 export const proPhases: ProPhase[] = [
   {
     phaseId: "menstruation",
+    youtube: { id: "ZzgURR39d3s", title: "20-minute gentle mobility for cramps and PMS", creator: "Julia Reppel" },
     session: {
       title: "Cramp-easing floor flow",
       intensity: "Very gentle",
@@ -86,6 +91,7 @@ export const proPhases: ProPhase[] = [
   },
   {
     phaseId: "follicular",
+    youtube: { id: "xxa8IdKd8M0", title: "Follicular phase workout", creator: "Poosh" },
     session: {
       title: "Wake-up strength",
       intensity: "Moderate",
@@ -140,6 +146,7 @@ export const proPhases: ProPhase[] = [
   },
   {
     phaseId: "ovulation",
+    youtube: { id: "2xNcUjKLZto", title: "Ovulatory phase workout", creator: "Poosh" },
     session: {
       title: "Feel-good cardio",
       intensity: "Energetic",
@@ -194,6 +201,7 @@ export const proPhases: ProPhase[] = [
   },
   {
     phaseId: "luteal",
+    youtube: { id: "6H5j1TE59kA", title: "15-minute yoga stretches for cramps, lower back and hips", creator: "Marie Steffen" },
     session: {
       title: "Wind-down stretch",
       intensity: "Gentle",

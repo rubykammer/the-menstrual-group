@@ -147,6 +147,13 @@ export default function PrivacyPage() {
             requires. Apart from AuntFlo chats (see above), each
             processes data only to provide its service to us.
           </p>
+          <p className="mt-3 text-lg">
+            Some Pro pages include YouTube videos. Nothing loads from YouTube
+            until you press play. When you do, the video plays in
+            YouTube&apos;s privacy-enhanced mode, but YouTube (owned by Google)
+            may still set cookies and collect data under its own privacy
+            policy.
+          </p>
         </section>
 
         <section className="mt-12">

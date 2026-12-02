@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { MovementPlayer } from "@/components/MovementPlayer";
+import { YouTubeEmbed } from "@/components/YouTubeEmbed";
 import { requireUser } from "@/lib/auth";
 import { phases } from "@/lib/cycle";
 import { proAccess } from "@/lib/pro";
@@ -52,7 +53,7 @@ export default async function ProLibraryPage() {
         </nav>
       </header>
 
-      {proPhases.map(({ phaseId, session: movement, guide }) => {
+      {proPhases.map(({ phaseId, session: movement, youtube, guide }) => {
         const phase = phases.find((p) => p.id === phaseId)!;
         return (
           <section
@@ -98,6 +99,19 @@ export default async function ProLibraryPage() {
                       onColor: phase.onColor,
                     }}
                   />
+                  {youtube && (
+                    <div className="mt-8">
+                      <h3 className="text-xl">Want a longer session?</h3>
+                      <p className="mt-1 mb-4">A follow-along video we like for this phase.</p>
+                      <YouTubeEmbed
+                        id={youtube.id}
+                        title={youtube.title}
+                        creator={youtube.creator}
+                        accent={phase.color}
+                        onAccent={phase.onColor}
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-6">
