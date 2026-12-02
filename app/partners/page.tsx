@@ -8,7 +8,8 @@ import { QuizBanner } from "@/components/QuizCtas";
 import { SupporterLinks } from "@/components/SupporterLinks";
 import { phases } from "@/lib/cycle";
 import { getPost } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Supporting a partner on their period",
@@ -48,6 +49,15 @@ export default function PartnersPage() {
 
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "Supporting a partner on their period",
+          description: String(metadata.description),
+          path: "/partners",
+          trail: [{ name: "For partners", path: "/partners" }],
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <h1 className="max-w-3xl text-4xl sm:text-6xl">
           You don&apos;t need to have a cycle to be{" "}

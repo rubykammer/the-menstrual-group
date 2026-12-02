@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { BlogListing } from "@/components/BlogListing";
 import { getAllPosts } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { itemList, pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Articles on periods, cycles and health",
@@ -11,5 +12,22 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function BlogPage() {
-  return <BlogListing posts={getAllPosts()} />;
+  const posts = getAllPosts();
+  return (
+    <>
+      <JsonLd
+        data={webPage({
+          type: "CollectionPage",
+          name: "Articles on periods, cycles and health",
+          description: String(metadata.description),
+          path: "/blog",
+          trail: [{ name: "Blog", path: "/blog" }],
+          mainEntity: itemList(
+            posts.map((post) => ({ name: post.title, path: `/blog/${post.slug}` })),
+          ),
+        })}
+      />
+      <BlogListing posts={posts} />
+    </>
+  );
 }

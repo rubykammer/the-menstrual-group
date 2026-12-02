@@ -30,6 +30,7 @@ export const navLinks = [
   { href: "/quiz", label: "Quizzes" },
   { href: "/blog", label: "Blog" },
   { href: "/products", label: "Products" },
+  { href: "/glossary", label: "Glossary" },
   { href: "/shop", label: "Shop" },
   { href: "/forum", label: "Forum" },
   { href: "/pro", label: "Pro" },
@@ -74,6 +75,7 @@ export const mainNav: NavItem[] = [
     links: [
       { href: "/blog", label: "Articles" },
       { href: "/products", label: "Products" },
+      { href: "/glossary", label: "Glossary" },
     ],
   },
   { href: "/shop", label: "Shop" },

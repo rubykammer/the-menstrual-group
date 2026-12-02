@@ -3,7 +3,8 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { PostCard } from "@/components/PostCard";
 import { phases } from "@/lib/cycle";
 import { getPost } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Your cycle, phase by phase",
@@ -33,6 +34,15 @@ export default function YourCyclePage() {
 
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "Your cycle, phase by phase",
+          description: String(metadata.description),
+          path: "/your-cycle",
+          trail: [{ name: "Your cycle", path: "/your-cycle" }],
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <h1 className="max-w-3xl text-4xl sm:text-6xl">
           Your cycle, <span className="text-primary">on your terms</span>.

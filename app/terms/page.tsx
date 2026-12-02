@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPrice, freeShippingFrom, shippingCost } from "@/lib/shop";
 import { proFromLabel } from "@/lib/pro";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -44,6 +45,15 @@ function Email() {
 export default function TermsPage() {
   return (
     <div className="page-width pt-12 sm:pt-16">
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "Terms of use",
+          description: String(metadata.description),
+          path: "/terms",
+          trail: [{ name: "Terms of use", path: "/terms" }],
+        })}
+      />
       <div className="max-w-2xl">
         <h1 className="text-4xl sm:text-5xl">Terms of use</h1>
         <p className="mt-5 text-lg sm:text-xl">

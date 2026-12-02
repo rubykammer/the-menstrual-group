@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CookieChoice } from "@/components/CookieConsent";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
@@ -24,6 +25,15 @@ function Email() {
 export default function PrivacyPage() {
   return (
     <div className="page-width pt-12 sm:pt-16">
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "Privacy policy",
+          description: String(metadata.description),
+          path: "/privacy",
+          trail: [{ name: "Privacy policy", path: "/privacy" }],
+        })}
+      />
       <div className="max-w-2xl">
         <h1 className="text-4xl sm:text-5xl">Privacy policy</h1>
         <p className="mt-5 text-lg sm:text-xl">

@@ -38,6 +38,10 @@ Before writing, read [the content strategy](docs/content-strategy.md): who we wr
 
 `/products` lists period products, and each has its own page at `/products/<slug>` with how it works, pros and cons, who it might suit, tips, a toxic shock syndrome note for anything worn inside, and sources. The content lives in `lib/products.ts`; add an entry there to add a product, and a drawing for it in `components/illustrations/products.tsx`.
 
+## Glossary
+
+`/glossary` and a page per term at `/glossary/<slug>` are built from the `glossary_terms` table in Supabase. Create it, and fill in the starting terms, by running `supabase/glossary.sql` in Supabase's SQL Editor (it's safe to run again). To add a term, add a row in Supabase's Table Editor: its page, its place in the glossary and its sitemap entry appear within a day, with no deploy. `body` is Markdown, `related_post` is a blog slug, and `related_terms` are other glossary slugs. Code is in `lib/glossary.ts`.
+
 ## Shop (demo)
 
 `/shop` sells our own-brand range from `lib/shop.ts`, with a bag kept in the browser (`lib/bag.ts`). It's a demo: no real money ever moves.

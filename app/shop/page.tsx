@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ProductArt } from "@/components/illustrations/products";
 import { ShopButtons } from "@/components/ShopButtons";
 import { formatPrice, freeShippingFrom, shopItems } from "@/lib/shop";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { itemList, pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Shop our own range",
@@ -16,6 +17,18 @@ export const metadata: Metadata = pageMetadata({
 export default function ShopPage() {
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "CollectionPage",
+          name: "Shop our own range",
+          description: String(metadata.description),
+          path: "/shop",
+          trail: [{ name: "Shop", path: "/shop" }],
+          mainEntity: itemList(
+            shopItems.map((item) => ({ name: item.name, path: `/shop#${item.slug}` })),
+          ),
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <p className="inline-block rounded-full bg-honey px-4 py-1.5 text-sm font-extrabold text-secondary-strong">
           Demo shop: nothing is really for sale and no money is taken
@@ -46,7 +59,8 @@ export default function ShopPage() {
           {shopItems.map((item) => (
             <li
               key={item.slug}
-              className="reveal flex flex-col overflow-hidden rounded-card bg-surface shadow-soft"
+              id={item.slug}
+              className="reveal flex scroll-mt-24 flex-col overflow-hidden rounded-card bg-surface shadow-soft"
             >
               <div className="relative aspect-[5/3] shrink-0 overflow-hidden">
                 <ProductArt slug={item.art} />

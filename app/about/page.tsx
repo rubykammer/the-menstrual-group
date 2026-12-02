@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import rubyPhoto from "@/assets/images/ruby.jpg";
 import { ButtonLink } from "@/components/ButtonLink";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { organization, pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "About",
@@ -14,6 +15,16 @@ export const metadata: Metadata = pageMetadata({
 export default function AboutPage() {
   return (
     <div className="page-width pt-12 sm:pt-16">
+      <JsonLd
+        data={webPage({
+          type: "AboutPage",
+          name: "About The Menstrual Group",
+          description: String(metadata.description),
+          path: "/about",
+          trail: [{ name: "About", path: "/about" }],
+          mainEntity: organization(),
+        })}
+      />
       {/* The photo is only about 550px wide, so it stays at most 17rem
           (272px) across: still sharp on high-density screens. */}
       <section className="grid items-center gap-8 md:grid-cols-[auto_minmax(0,1fr)] md:gap-12">

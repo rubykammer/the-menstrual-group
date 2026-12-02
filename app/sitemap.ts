@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { comparisons } from "@/lib/comparisons";
+import { getGlossary } from "@/lib/glossary";
 import { getAllPosts, getPostsByTopic } from "@/lib/posts";
 import { products } from "@/lib/products";
 import { quizzes } from "@/lib/quizzes";
@@ -11,8 +12,12 @@ import { topics } from "@/lib/site";
  * admin, sign-in) are left out and blocked in robots.ts. Pages with their own
  * opengraph-image.tsx list that share image too.
  */
-export default function sitemap(): MetadataRoute.Sitemap {
+// The glossary comes from Supabase, so rebuild the sitemap daily to pick up new terms
+export const revalidate = 86400;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = getAllPosts();
+  const glossary = await getGlossary();
   const newest = posts.map((post) => post.updated).sort().at(-1);
 
   const entry = (
@@ -58,6 +63,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
         changeFrequency: "weekly",
         lastModified: getPostsByTopic(topic.slug)[0]?.date,
+      }),
+    ),
+    entry("/glossary", {
+      priority: 0.7,
+      changeFrequency: "weekly",
+      lastModified: glossary.map((term) => term.updatedAt).sort().at(-1),
+    }),
+    ...glossary.map((term) =>
+      entry(`/glossary/${term.slug}`, {
+        priority: 0.6,
+        changeFrequency: "monthly",
+        lastModified: term.updatedAt,
       }),
     ),
     entry("/products", { priority: 0.8, changeFrequency: "monthly" }),

@@ -7,7 +7,8 @@ import { QuizBanner } from "@/components/QuizCtas";
 import { SupporterLinks } from "@/components/SupporterLinks";
 import { dadScripts } from "@/lib/partnerScripts";
 import { getPost } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "For dads: talking to kids about periods",
@@ -55,6 +56,15 @@ export default function DadsPage() {
 
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "For dads: talking to kids about periods",
+          description: String(metadata.description),
+          path: "/dads",
+          trail: [{ name: "For dads", path: "/dads" }],
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <h1 className="max-w-3xl text-4xl sm:text-6xl">
           Dads, you can be the one they{" "}

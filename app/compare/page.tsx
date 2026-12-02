@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductArt } from "@/components/illustrations/products";
 import { comparisons } from "@/lib/comparisons";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { itemList, pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Period products head to head",
@@ -15,6 +16,16 @@ export const metadata: Metadata = pageMetadata({
 export default function CompareIndexPage() {
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "CollectionPage",
+          name: "Period products head to head",
+          description: String(metadata.description),
+          path: "/compare",
+          trail: [{ name: "Compare", path: "/compare" }],
+          mainEntity: itemList(comparisons.map((c) => ({ name: c.title, path: `/compare/${c.slug}` }))),
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <h1 className="max-w-3xl text-4xl sm:text-6xl">
           Period products, <span className="text-primary">head to head</span>.

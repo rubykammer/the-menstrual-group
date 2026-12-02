@@ -4,7 +4,8 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { getSession } from "@/lib/auth";
 import { phases } from "@/lib/cycle";
 import { getProPlan, proAccess, proIsSetUp, proPlans } from "@/lib/pro";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 import { startSubscription } from "./actions";
 
 export const metadata: Metadata = pageMetadata({
@@ -71,6 +72,15 @@ export default async function ProPage({ searchParams }: PageProps<"/pro">) {
 
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "Pro: move and feel better through your cycle",
+          description: String(metadata.description),
+          path: "/pro",
+          trail: [{ name: "Pro", path: "/pro" }],
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <p className="inline-block rounded-full bg-peach px-3 py-1 font-extrabold text-primary-strong">
           Pro

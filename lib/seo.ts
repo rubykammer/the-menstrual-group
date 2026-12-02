@@ -97,3 +97,66 @@ export function faqPage(faqs: { question: string; answer: string }[]) {
     })),
   };
 }
+
+type Crumb = { name: string; path: string };
+
+/**
+ * Structured data for a whole page: what kind of page it is, where it sits in
+ * the site (its breadcrumb trail, without "Home") and, for list pages, what's
+ * on it. Every main page renders one of these with <JsonLd>.
+ */
+export function webPage({
+  type = "WebPage",
+  name,
+  description,
+  path,
+  trail,
+  mainEntity,
+  extra,
+}: {
+  type?:
+    | "WebPage"
+    | "CollectionPage"
+    | "AboutPage"
+    | "FAQPage"
+    | "ItemPage";
+  name: string;
+  description: string;
+  path: string;
+  /** The crumbs after Home, ending with this page. */
+  trail: Crumb[];
+  mainEntity?: Record<string, unknown>;
+  /** Any other schema.org properties for this page type. */
+  extra?: Record<string, unknown>;
+}) {
+  // The breadcrumb sits inside the page, so it doesn't need its own @context
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { "@context": _context, ...breadcrumb } = breadcrumbs(trail);
+  return {
+    "@context": "https://schema.org",
+    "@type": type,
+    name,
+    description,
+    url: absoluteUrl(path),
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: site.name, url: absoluteUrl("/") },
+    publisher: organization(),
+    breadcrumb,
+    ...(mainEntity ? { mainEntity } : {}),
+    ...extra,
+  };
+}
+
+/** A schema.org list of links, for index pages such as the blog or products. */
+export function itemList(items: { name: string; path: string }[]) {
+  return {
+    "@type": "ItemList",
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: absoluteUrl(item.path),
+    })),
+  };
+}

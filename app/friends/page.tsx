@@ -7,7 +7,8 @@ import { QuizBanner } from "@/components/QuizCtas";
 import { SupporterLinks } from "@/components/SupporterLinks";
 import { friendScripts } from "@/lib/partnerScripts";
 import { getPost } from "@/lib/posts";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "How to support a friend on their period",
@@ -47,6 +48,15 @@ export default function FriendsPage() {
 
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "WebPage",
+          name: "How to support a friend on their period",
+          description: String(metadata.description),
+          path: "/friends",
+          trail: [{ name: "For friends", path: "/friends" }],
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <h1 className="max-w-3xl text-4xl sm:text-6xl">
           Good friends <span className="text-primary">carry a spare</span>.

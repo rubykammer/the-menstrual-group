@@ -4,7 +4,8 @@ import { notFound } from "next/navigation";
 import { Quiz } from "@/components/Quiz";
 import { quizFigures } from "@/components/QuizCtas";
 import { getQuiz, quizzes } from "@/lib/quizzes";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPage } from "@/lib/seo";
 
 // Only the three quizzes exist, so anything else is a real 404
 export const dynamicParams = false;
@@ -35,6 +36,17 @@ export default async function QuizPage({ params }: QuizPageProps) {
 
   return (
     <div className="page-width pt-8 sm:pt-12">
+      <JsonLd
+        data={webPage({
+          name: quiz.title,
+          description: quiz.teaser,
+          path: `/quiz/${quiz.slug}`,
+          trail: [
+            { name: "Quizzes", path: "/quiz" },
+            { name: quiz.title, path: `/quiz/${quiz.slug}` },
+          ],
+        })}
+      />
       <nav aria-label="Breadcrumb" className="text-sm font-bold text-muted">
         <ol className="flex flex-wrap gap-2">
           <li>

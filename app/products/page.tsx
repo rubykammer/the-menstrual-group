@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { comparisons } from "@/lib/comparisons";
 import { products } from "@/lib/products";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { itemList, pageMetadata, webPage } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Period products compared",
@@ -16,6 +17,16 @@ export const metadata: Metadata = pageMetadata({
 export default function ProductsPage() {
   return (
     <>
+      <JsonLd
+        data={webPage({
+          type: "CollectionPage",
+          name: "Period products compared",
+          description: String(metadata.description),
+          path: "/products",
+          trail: [{ name: "Products", path: "/products" }],
+          mainEntity: itemList(products.map((p) => ({ name: p.name, path: `/products/${p.slug}` }))),
+        })}
+      />
       <header className="page-width pt-12 sm:pt-16">
         <h1 className="max-w-3xl text-4xl sm:text-6xl">
           Find the period product that{" "}

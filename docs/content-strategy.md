@@ -38,6 +38,10 @@ Internal links are how readers (and search engines) find the next useful thing. 
 - **Pick `related`**: three slugs in the frontmatter, the reads that make most sense next. They show first under "Keep reading". A typo fails the build.
 - **Link to tools when they fit**: products and comparisons from product talk, `/pro` only where movement or phase guides are the natural next step, never as a hard sell in a health article.
 
+## The glossary
+
+Short definitions live in Supabase (see the README), one page per term. When an article introduces a medical word, check the glossary has it, and set the term's `related_post` to the article that explains it best. New terms are a cheap way to answer "what is …" searches and lead readers to the articles.
+
 ## Keeping articles fresh
 
 - When you meaningfully revise an article (new guidance, a corrected fact, a new section), set `updated:` in its frontmatter. It shows as "Updated …" on the page and feeds `dateModified` and the sitemap. Don't bump it for typo fixes.
