@@ -1,6 +1,7 @@
 "use server";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { createRateLimiter } from "@/lib/gemini";
 import { refresh } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAdminSupabase } from "@/lib/admin";
@@ -16,10 +17,31 @@ import { isEnvAdmin } from "@/lib/roles";
 
 export type SignInState = { error?: string };
 
+/**
+ * At most 10 password attempts per visitor every 15 minutes, counted in
+ * Supabase so it holds across every server copy (the 1-second delay below
+ * alone doesn't stop many guesses sent at once).
+ */
+const tooManyAttempts = createRateLimiter(
+  "admin-login",
+  15 * 60 * 1000,
+  10,
+  false,
+);
+
 export async function signIn(
   _state: SignInState,
   formData: FormData,
 ): Promise<SignInState> {
+  const requestHeaders = await headers();
+  const ip =
+    requestHeaders.get("x-real-ip")?.trim() ||
+    requestHeaders.get("x-forwarded-for")?.split(",")[0].trim() ||
+    "local";
+  if (await tooManyAttempts(ip)) {
+    return { error: "Too many attempts. Please wait 15 minutes and try again." };
+  }
+
   const attempt = String(formData.get("password") ?? "");
   const token = passwordSessionToken();
 
