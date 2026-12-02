@@ -8,7 +8,6 @@ import { CycleRing } from "@/components/CycleRing";
 import { MythList } from "@/components/MythList";
 import { PostCard } from "@/components/PostCard";
 import { ProTeaser } from "@/components/ProTeaser";
-import { QuizCtas } from "@/components/QuizCtas";
 import { doorScenes } from "@/components/illustrations/scenes";
 import { getAllPosts } from "@/lib/posts";
 import { absoluteUrl, organization, pageMetadata } from "@/lib/seo";
@@ -74,11 +73,11 @@ export default function Home() {
           publisher: organization(),
         }}
       />
-      <section className="page-width grid items-center gap-10 pt-12 pb-16 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-20 lg:pb-24">
+      <section className="page-width grid items-center gap-10 pt-8 pb-12 sm:pt-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16 lg:pt-20 lg:pb-24">
         <div>
           <Link
             href="/pro"
-            className="mb-5 inline-flex items-center gap-2 rounded-full bg-peach px-4 py-1.5 font-extrabold text-primary-strong transition-transform duration-200 motion-safe:hover:-translate-y-0.5"
+            className="mb-5 inline-flex items-center gap-2 rounded-full bg-peach px-4 py-1.5 text-sm sm:text-base font-extrabold text-primary-strong transition-transform duration-200 motion-safe:hover:-translate-y-0.5"
           >
             <span className="rounded-full bg-primary-strong px-2 py-0.5 text-xs text-on-primary">
               New
@@ -90,7 +89,7 @@ export default function Home() {
             Periods are <span className="text-primary">everyone&rsquo;s</span>{" "}
             conversation.
           </h1>
-          <p className="mt-6 max-w-xl text-lg sm:text-xl">
+          <p className="mt-5 max-w-xl text-lg sm:mt-6 sm:text-xl">
             Clear, practical guidance on menstrual cycles. For the people who
             have them, and for the partners, dads and friends who want to
             understand what&rsquo;s going on and how to help.
@@ -123,13 +122,14 @@ export default function Home() {
         <h2 id="doors-heading" className="reveal text-3xl sm:text-4xl">
           Where would you like to start?
         </h2>
-        <ul className="mt-8 grid gap-6 md:grid-cols-2">
+        <ul className="mt-6 grid gap-4 sm:mt-8 sm:gap-6 md:grid-cols-2">
           {doors.map((door) => (
             <li
               key={door.title}
-              className={`reveal group relative overflow-hidden rounded-card border-t-8 p-6 transition-all sm:p-8 duration-300 hover:shadow-soft motion-safe:hover:-translate-y-1 ${door.tint}`}
+              className={`reveal group relative overflow-hidden rounded-card border-t-8 p-5 transition-all duration-300 sm:p-8 hover:shadow-soft motion-safe:hover:-translate-y-1 ${door.tint}`}
             >
-              <div className="-mx-6 -mt-6 mb-6 flex justify-center overflow-hidden rounded-t-card bg-foreground/5 pt-4 sm:-mx-8 sm:-mt-8">
+              {/* Phones skip the art so both cards fit in about a screen */}
+              <div className="-mx-8 -mt-8 mb-6 hidden justify-center overflow-hidden rounded-t-card bg-foreground/5 pt-4 sm:flex">
                 <svg
                   viewBox="50 10 300 230"
                   className="figure-art block h-40 w-auto origin-bottom transition-transform duration-300 motion-safe:group-hover:scale-105 sm:h-48"
@@ -140,16 +140,16 @@ export default function Home() {
                 </svg>
               </div>
               <h3 className="text-2xl sm:text-3xl">{door.title}</h3>
-              <p className="mt-3">{door.body}</p>
+              <p className="mt-2 sm:mt-3">{door.body}</p>
               <Link
                 href={door.href}
-                className="mt-3 inline-block py-2 font-extrabold text-primary-strong underline-offset-4 group-hover:underline after:absolute after:inset-0"
+                className="mt-2 inline-block py-2 font-extrabold text-primary-strong underline-offset-4 group-hover:underline after:absolute after:inset-0 sm:mt-3"
               >
                 {door.cta}
                 <span aria-hidden="true"> →</span>
               </Link>
               {door.more && (
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="mt-3 flex flex-wrap gap-3 sm:mt-4">
                   {door.more.map((link) => (
                     <Link
                       key={link.href}
@@ -166,24 +166,22 @@ export default function Home() {
         </ul>
       </section>
 
-      <div className="mt-14 sm:mt-20">
-        <QuizCtas />
-      </div>
-
-      <section aria-labelledby="ruby-heading" className="page-width mt-14 sm:mt-20">
-        <div className="reveal flex flex-col gap-6 rounded-card bg-surface p-6 shadow-soft sm:flex-row sm:items-center sm:gap-10 sm:p-10">
+      <section aria-labelledby="ruby-heading" className="page-width mt-12 sm:mt-20">
+        {/* Phones: a small photo beside the heading. Wider: a big photo
+            beside the heading and text. */}
+        <div className="reveal grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3 rounded-card bg-surface p-5 shadow-soft sm:gap-x-10 sm:gap-y-0 sm:p-10">
           <Image
             src={rubyPhoto}
             alt="Ruby, smiling"
             placeholder="blur"
             sizes="10rem"
-            className="size-28 shrink-0 rounded-full object-cover sm:size-40"
+            className="size-16 rounded-full object-cover sm:row-span-2 sm:size-40"
           />
-          <div>
-            <h2 id="ruby-heading" className="text-2xl sm:text-3xl">
-              Hi, I&rsquo;m Ruby
-            </h2>
-            <p className="mt-3 text-lg">
+          <h2 id="ruby-heading" className="text-2xl sm:self-end sm:text-3xl">
+            Hi, I&rsquo;m Ruby
+          </h2>
+          <div className="col-span-2 sm:col-span-1 sm:col-start-2 sm:self-start">
+            <p className="text-lg sm:mt-3">
               This site grew out of a WhatsApp group with two friends, where we
               shared every phase of our cycles. When I asked male friends what
               they knew, most thought a period was a four-day thing. They
@@ -203,7 +201,7 @@ export default function Home() {
       <section
         id="the-cycle"
         aria-labelledby="cycle-heading"
-        className="mt-14 bg-peach py-14 sm:mt-20 sm:py-20"
+        className="mt-12 bg-peach py-10 sm:mt-20 sm:py-20"
       >
         <div className="page-width">
           <div className="reveal max-w-2xl">
@@ -223,10 +221,12 @@ export default function Home() {
 
       <ProTeaser />
 
+      {/* Myths and the forum are extras, so phones skip them to keep the
+          page short. The forum is in the menu. */}
       <section
         id="myths"
         aria-labelledby="myths-heading"
-        className="page-width mt-14 sm:mt-20"
+        className="page-width mt-20 hidden sm:block"
       >
         <div className="reveal max-w-2xl">
           <h2 id="myths-heading" className="text-3xl sm:text-4xl">
@@ -240,7 +240,7 @@ export default function Home() {
         <MythList />
       </section>
 
-      <section aria-labelledby="forum-heading" className="page-width mt-14 sm:mt-20">
+      <section aria-labelledby="forum-heading" className="page-width mt-20 hidden sm:block">
         <div className="reveal flex flex-col gap-6 rounded-card bg-mist p-6 sm:flex-row sm:items-center sm:justify-between sm:p-10">
           <div className="max-w-2xl">
             <h2 id="forum-heading" className="text-2xl sm:text-3xl">
@@ -257,7 +257,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="latest-heading" className="page-width mt-14 sm:mt-20">
+      <section aria-labelledby="latest-heading" className="page-width mt-12 sm:mt-20">
         <div className="reveal flex flex-wrap items-end justify-between gap-4">
           <h2 id="latest-heading" className="text-3xl sm:text-4xl">
             Latest from the blog
@@ -270,30 +270,14 @@ export default function Home() {
             <span aria-hidden="true"> →</span>
           </Link>
         </div>
-        <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Phones show the newest two; "All articles" has the rest */}
+        <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           <PostCard post={latest} featured />
-          {rest.slice(0, 3).map((post) => (
-            <PostCard key={post.slug} post={post} />
+          {rest.slice(0, 3).map((post, index) => (
+            <div key={post.slug} className={index > 0 ? "hidden md:contents" : "contents"}>
+              <PostCard post={post} />
+            </div>
           ))}
-        </div>
-      </section>
-
-      <section className="page-width mt-14 sm:mt-20">
-        <div className="reveal rounded-card bg-panel px-6 py-12 text-on-panel sm:px-12 sm:py-16">
-          <p className="max-w-3xl font-display text-3xl leading-tight font-semibold sm:text-4xl">
-            Ask what helps. Do it without being asked twice.
-          </p>
-          <p className="mt-4 max-w-2xl text-lg">
-            That&apos;s most of being a good partner, and the rest fits on a
-            single page.
-          </p>
-          <Link
-            href="/partners"
-            className="mt-4 inline-block py-2 font-extrabold text-panel-link underline-offset-4 transition-colors duration-200 hover:text-panel-link-hover hover:underline"
-          >
-            See the partner guide
-            <span aria-hidden="true"> →</span>
-          </Link>
         </div>
       </section>
     </>

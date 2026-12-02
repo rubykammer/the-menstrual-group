@@ -9,22 +9,24 @@ export function SiteFooter() {
   return (
     <>
       <ProBand />
-      <footer className="mt-20 bg-honey/60">
+      <footer className="mt-14 bg-honey/60 sm:mt-20">
         {/* The four cycle phases, edge to edge */}
         <div className="phase-stripe rounded-none" aria-hidden="true" />
         <NewsletterSignup />
 
-        <div className="page-width grid grid-cols-2 gap-x-6 gap-y-10 py-12 lg:grid-cols-[2fr_1fr_1fr]">
+        {/* Phones: Explore in two columns, then Topics and Legal side by
+            side, so the links take a few rows instead of a long list */}
+        <div className="page-width grid grid-cols-2 gap-x-6 gap-y-8 py-10 sm:gap-y-10 sm:py-12 lg:grid-cols-[2fr_1fr_1fr]">
           <div className="col-span-2 max-w-md lg:col-span-1">
             <Logo />
             <p className="mt-4 text-muted">{site.description}</p>
           </div>
 
-          <nav aria-label="Explore">
+          <nav aria-label="Explore" className="col-span-2 sm:col-span-1">
             <h2 className="font-sans text-sm font-extrabold tracking-wide uppercase">
               Explore
             </h2>
-            <ul className="mt-2">
+            <ul className="mt-2 grid grid-cols-2 gap-x-6 sm:block">
               {navLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="footer-link">
@@ -35,7 +37,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="space-y-10">
+          <div className="col-span-2 grid grid-cols-2 gap-x-6 sm:col-span-1 sm:block sm:space-y-10">
             <nav aria-label="Topics">
               <h2 className="font-sans text-sm font-extrabold tracking-wide uppercase">
                 Topics

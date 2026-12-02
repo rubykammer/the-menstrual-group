@@ -23,6 +23,8 @@ export function ProBand() {
   ) {
     return null;
   }
+  // The home page has its own, fuller Pro pitch
+  if (pathname === "/") return null;
 
   return (
     <section aria-labelledby="pro-band-heading" className="page-width mt-20">

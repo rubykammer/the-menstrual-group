@@ -9,8 +9,8 @@ import { proPhases, sessionMinutes } from "@/lib/pro-content";
  */
 export function ProTeaser() {
   return (
-    <section aria-labelledby="pro-heading" className="page-width mt-14 sm:mt-20">
-      <div className="reveal grid items-center gap-8 rounded-card bg-surface p-6 shadow-soft sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+    <section aria-labelledby="pro-heading" className="page-width mt-12 sm:mt-20">
+      <div className="reveal grid items-center gap-8 rounded-card bg-surface p-5 shadow-soft sm:p-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
         <div>
           <p className="inline-block rounded-full bg-peach px-3 py-1 font-extrabold text-primary-strong">
             New: Pro
@@ -31,7 +31,8 @@ export function ProTeaser() {
           </div>
         </div>
 
-        <ul className="grid gap-3 sm:grid-cols-2">
+        {/* Phones get the pitch alone; the plans page lists the sessions */}
+        <ul className="hidden gap-3 sm:grid sm:grid-cols-2">
           {proPhases.map(({ phaseId, session }) => {
             const phase = phases.find((p) => p.id === phaseId)!;
             return (

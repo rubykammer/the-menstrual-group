@@ -28,8 +28,9 @@ const showAdminLink = false;
 const pill =
   "rounded-full px-2.5 py-2 font-bold xl:px-4 whitespace-nowrap transition-colors duration-200 hover:bg-peach hover:text-primary-strong aria-[current=page]:bg-peach aria-[current=page]:text-primary-strong";
 // 40px on phones so the logo and three buttons fit a 360px screen
+// 36px below 400px wide, so the logo and four buttons fit a 375px phone
 const iconButton =
-  "flex size-10 items-center justify-center rounded-full transition-colors duration-200 hover:bg-peach hover:text-primary-strong aria-[current=page]:bg-peach aria-[current=page]:text-primary-strong sm:size-11";
+  "flex size-9 shrink-0 items-center justify-center rounded-full transition-colors duration-200 hover:bg-peach hover:text-primary-strong aria-[current=page]:bg-peach aria-[current=page]:text-primary-strong min-[400px]:size-10 sm:size-11";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -186,7 +187,9 @@ export function SiteHeader() {
       <div className="page-width flex h-[4.5rem] items-center justify-between gap-2 sm:gap-4">
         <Link
           href="/"
-          className="shrink-0 transition-opacity duration-200 hover:opacity-80"
+          // Can shrink, so on the narrowest phones the name wraps instead of
+          // pushing the menu button off the screen
+          className="min-w-0 transition-opacity duration-200 hover:opacity-80"
           onClick={() => setMenuOpen(false)}
         >
           <Logo />

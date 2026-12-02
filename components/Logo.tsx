@@ -25,7 +25,7 @@ export function Logo() {
           strokeWidth="6"
         />
       </svg>
-      <span className="font-display text-base leading-tight font-semibold tracking-tight min-[400px]:text-lg sm:text-xl lg:text-lg xl:text-xl">
+      <span className="font-display text-[0.9375rem] leading-tight font-semibold tracking-tight min-[400px]:text-lg sm:text-xl lg:text-lg xl:text-xl">
         {site.name}
       </span>
     </span>

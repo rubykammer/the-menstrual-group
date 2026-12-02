@@ -31,13 +31,16 @@ export function CycleExplorer() {
   }
 
   return (
-    <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-      <HormoneWave
-        activePhaseId={active.id}
-        onPhaseSelect={(id) =>
-          setActiveIndex(phases.findIndex((phase) => phase.id === id))
-        }
-      />
+    <div className="mt-6 grid items-center gap-10 sm:mt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      {/* The tabs do the same job, so phones skip the chart */}
+      <div className="hidden sm:block">
+        <HormoneWave
+          activePhaseId={active.id}
+          onPhaseSelect={(id) =>
+            setActiveIndex(phases.findIndex((phase) => phase.id === id))
+          }
+        />
+      </div>
 
       <div>
         <div
@@ -79,7 +82,7 @@ export function CycleExplorer() {
           role="tabpanel"
           aria-labelledby={`tab-${active.id}`}
           tabIndex={0}
-          className="mt-5 rounded-card border-t-8 bg-surface p-6 shadow-soft transition-colors duration-300 sm:p-8"
+          className="mt-4 rounded-card border-t-8 bg-surface p-5 shadow-soft transition-colors duration-300 sm:p-8"
           style={{ borderTopColor: active.color }}
         >
           <p
@@ -89,7 +92,7 @@ export function CycleExplorer() {
             {active.days}
           </p>
           <p className="mt-2 text-lg">{active.summary}</p>
-          <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+          <dl className="mt-4 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
             <div
               className="rounded-2xl p-4 transition-colors duration-300"
               style={{ backgroundColor: active.tint }}
