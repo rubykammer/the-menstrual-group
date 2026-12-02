@@ -94,7 +94,7 @@ export function SignupRow({
         </button>
         <form action={deleteSignup}>
           <input type="hidden" name="id" value={signup.id} />
-          <DeleteButton email={signup.email} />
+          <DeleteButton name={signup.email} />
         </form>
       </span>
     </li>

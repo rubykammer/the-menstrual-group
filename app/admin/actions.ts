@@ -153,3 +153,36 @@ export async function setUserRole(formData: FormData) {
 
   refresh();
 }
+
+/** Marks a feedback message as dealt with, or back to new. */
+export async function setFeedbackStatus(formData: FormData) {
+  await requireAdmin();
+
+  const id = Number(formData.get("id"));
+  const status = formData.get("status");
+  if (!Number.isInteger(id) || (status !== "new" && status !== "done")) return;
+
+  const supabase = getAdminSupabase();
+  if (!supabase) return;
+
+  const { error } = await supabase
+    .from("feedback")
+    .update({ status })
+    .eq("id", id);
+  if (error) console.error("Updating feedback failed:", error.message);
+
+  refresh();
+}
+
+export async function deleteFeedback(formData: FormData) {
+  await requireAdmin();
+
+  const id = Number(formData.get("id"));
+  const supabase = getAdminSupabase();
+  if (!supabase || !Number.isInteger(id)) return;
+
+  const { error } = await supabase.from("feedback").delete().eq("id", id);
+  if (error) console.error("Deleting feedback failed:", error.message);
+
+  refresh();
+}

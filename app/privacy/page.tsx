@@ -126,6 +126,17 @@ export default function PrivacyPage() {
           </p>
         </section>
 
+        <section className="mt-12">
+          <h2 className="text-2xl sm:text-3xl">Sending us feedback</h2>
+          <p className="mt-3 text-lg">
+            If you use the Feedback button, we store your message, the page you
+            sent it from, and your email address if you choose to leave one,
+            so we can reply. To stop the form being flooded, we count how often
+            each visitor sends feedback in the same scrambled way as for
+            AuntFlo (see below).
+          </p>
+        </section>
+
         <section id="auntflo" className="mt-12">
           <h2 className="text-2xl sm:text-3xl">Chatting with AuntFlo</h2>
           <p className="mt-3 text-lg">
@@ -150,7 +161,7 @@ export default function PrivacyPage() {
         <section className="mt-12">
           <h2 className="text-2xl sm:text-3xl">Who else handles your data</h2>
           <p className="mt-3 text-lg">
-            The site runs on Vercel, and account, forum and newsletter data is
+            The site runs on Vercel, and account, forum, newsletter and feedback data is
             stored with Supabase. Google handles sign-in and writes
             AuntFlo&apos;s replies, and Stripe handles payments. Some of these
             companies store data outside the UK, under the safeguards UK law
@@ -192,7 +203,8 @@ export default function PrivacyPage() {
           <p className="mt-3 text-lg">
             Your account, saved items, quiz results and forum posts stay until
             you delete them or ask us to delete your account. Newsletter
-            addresses go when you unsubscribe. Order and payment records are
+            addresses go when you unsubscribe. We keep feedback only while it&apos;s
+            useful, and delete it whenever you ask. Order and payment records are
             kept for six years, then deleted.
           </p>
         </section>

@@ -6,7 +6,9 @@ import { requireAdmin } from "@/lib/auth";
 import { isEnvAdmin, isMissingTable, type User } from "@/lib/roles";
 import { formatDate, getAllPosts } from "@/lib/posts";
 import { getTopic } from "@/lib/site";
+import type { Feedback } from "@/lib/feedback";
 import { AddSignupForm } from "./AddSignupForm";
+import { FeedbackRow } from "./FeedbackRow";
 import { SignupRow } from "./SignupRow";
 import { UserRow } from "./UserRow";
 
@@ -62,6 +64,26 @@ async function loadUsers() {
   return { status: "ok" as const, users: data as User[] };
 }
 
+async function loadFeedback() {
+  const supabase = getAdminSupabase();
+  if (!supabase) return { status: "no-key" as const };
+
+  const { data, error } = await supabase
+    .from("feedback")
+    .select("id, message, rating, page, email, status, created_at")
+    .order("created_at", { ascending: false })
+    .limit(500);
+
+  if (error && isMissingTable(error)) return { status: "no-table" as const };
+  if (error) return { status: "error" as const, message: error.message };
+  const items = data as Feedback[];
+  const now = Date.now();
+  const lastWeek = items.filter(
+    (f) => now - Date.parse(f.created_at) < 7 * DAY,
+  ).length;
+  return { status: "ok" as const, items, lastWeek };
+}
+
 function Stat({ label, value }: { label: string; value: number }) {
   return (
     <div className="rounded-card bg-surface p-5 shadow-soft">
@@ -78,10 +100,15 @@ export default async function AdminPage({
 }) {
   const session = await requireAdmin();
 
-  const { q, user } = await searchParams;
+  const { q, user, feedback: feedbackView } = await searchParams;
+  const showDone = feedbackView === "all";
   const query = (typeof q === "string" ? q : "").trim().toLowerCase();
   const userQuery = (typeof user === "string" ? user : "").trim().toLowerCase();
-  const [result, users] = await Promise.all([loadSignups(), loadUsers()]);
+  const [result, users, feedback] = await Promise.all([
+    loadSignups(),
+    loadUsers(),
+    loadFeedback(),
+  ]);
   const posts = getAllPosts();
 
   return (
@@ -101,7 +128,9 @@ export default async function AdminPage({
         </form>
       </div>
 
-      <section className="mt-10">
+      <FeedbackSection feedback={feedback} showDone={showDone} />
+
+      <section className="mt-14">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 className="text-2xl sm:text-3xl">Newsletter signups</h2>
           {result.status === "ok" && result.signups.length > 0 && (
@@ -211,6 +240,87 @@ export default async function AdminPage({
         </ul>
       </section>
     </div>
+  );
+}
+
+function FeedbackSection({
+  feedback,
+  showDone,
+}: {
+  feedback: Awaited<ReturnType<typeof loadFeedback>>;
+  showDone: boolean;
+}) {
+  const items = feedback.status === "ok" ? feedback.items : [];
+  const fresh = items.filter((f) => f.status === "new");
+  const shown = showDone ? items : fresh;
+  return (
+    <section className="mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 className="text-2xl sm:text-3xl">Feedback</h2>
+        {feedback.status === "ok" && items.length > fresh.length && (
+          <Link
+            href={showDone ? "/admin" : "/admin?feedback=all"}
+            scroll={false}
+            className="rounded-full px-4 py-2 font-bold text-primary-strong hover:bg-peach"
+          >
+            {showDone ? "Show new only" : "Show done too"}
+          </Link>
+        )}
+      </div>
+      <p className="mt-2 text-muted">
+        Sent from the Feedback button at the bottom of every page.
+      </p>
+
+      {feedback.status === "no-key" && (
+        <p className="mt-5 rounded-card bg-honey p-6">
+          Add your Supabase secret key (see below) to read feedback.
+        </p>
+      )}
+
+      {feedback.status === "no-table" && (
+        <div className="mt-5 rounded-card bg-honey p-6">
+          <p className="font-bold">Create the feedback table to collect feedback.</p>
+          <p className="mt-2">
+            In Supabase, open SQL Editor → New query, paste in{" "}
+            <code>supabase/feedback.sql</code> from this project, and run it.
+          </p>
+        </div>
+      )}
+
+      {feedback.status === "error" && (
+        <p className="mt-5 rounded-card bg-mist p-6">
+          Couldn&apos;t load feedback: {feedback.message}
+        </p>
+      )}
+
+      {feedback.status === "ok" && (
+        <>
+          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+            <Stat label="New" value={fresh.length} />
+            <Stat label="Last 7 days" value={feedback.lastWeek} />
+            <Stat label="Total" value={items.length} />
+          </div>
+
+          {shown.length === 0 ? (
+            <p className="mt-5 text-muted">
+              {items.length === 0
+                ? "No feedback yet."
+                : "All caught up: nothing new."}
+            </p>
+          ) : (
+            <ul className="mt-5 divide-y divide-line overflow-hidden rounded-card bg-surface shadow-soft">
+              {shown.map((item) => (
+                <FeedbackRow
+                  key={`${item.id}:${item.status}`}
+                  feedback={item}
+                  sentLabel={formatTime(item.created_at)}
+                />
+              ))}
+            </ul>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Nunito } from "next/font/google";
 import { AuntFlo } from "@/components/AuntFlo";
 import { CookieConsent } from "@/components/CookieConsent";
+import { FeedbackWidget } from "@/components/FeedbackWidget";
 import { InlineScript } from "@/components/InlineScript";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <SiteFooter />
         <AuntFlo />
+        <FeedbackWidget />
         <CookieConsent />
         <SiteAnalytics />
       </body>

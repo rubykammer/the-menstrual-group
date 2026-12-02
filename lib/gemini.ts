@@ -82,13 +82,15 @@ export function createRateLimiter(
   name: string,
   windowMs: number,
   maxRequests: number,
+  /** False for limiters that aren't AI helpers, such as the feedback form. */
+  countsTowardsAiCap = true,
 ) {
   const inMemory = createMemoryRateLimiter(windowMs, maxRequests);
   return async function rateLimited(ip: string) {
     const windowSeconds = Math.round(windowMs / 1000);
     const [visitor, everyone] = await Promise.all([
       sharedHits(`${name}:${hashedIp(ip)}`, windowSeconds),
-      sharedHits("ai:all", 24 * 60 * 60),
+      countsTowardsAiCap ? sharedHits("ai:all", 24 * 60 * 60) : null,
     ]);
     if (everyone !== null && everyone > dailyLimit) return true;
     if (visitor === null) return inMemory(ip);
