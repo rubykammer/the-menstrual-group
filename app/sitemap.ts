@@ -8,8 +8,8 @@ import { topics } from "@/lib/site";
 
 /**
  * Every public page, for search engines. Private pages (account, forum,
- * admin, sign-in) are left out and blocked in robots.ts. Each entry lists the
- * page's share image too, from its opengraph-image.tsx.
+ * admin, sign-in) are left out and blocked in robots.ts. Pages with their own
+ * opengraph-image.tsx list that share image too.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
@@ -21,13 +21,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: number;
       changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
       lastModified?: string;
+      /** False for pages without their own opengraph-image.tsx. */
+      image?: boolean;
     },
   ): MetadataRoute.Sitemap[number] => ({
     url: absoluteUrl(path),
     lastModified: options.lastModified,
     changeFrequency: options.changeFrequency,
     priority: options.priority,
-    images: [absoluteUrl(`${path.replace(/\/$/, "")}/opengraph-image`)],
+    images:
+      options.image === false
+        ? undefined
+        : [absoluteUrl(`${path.replace(/\/$/, "")}/opengraph-image`)],
   });
 
   return [
@@ -77,6 +82,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry(path, { priority: 0.8, changeFrequency: "monthly" }),
     ),
     entry("/shop", { priority: 0.7, changeFrequency: "monthly" }),
+    entry("/pro", { priority: 0.6, changeFrequency: "monthly", image: false }),
     entry("/quiz", { priority: 0.6, changeFrequency: "monthly" }),
     ...quizzes.map((quiz) =>
       entry(`/quiz/${quiz.slug}`, {
