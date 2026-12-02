@@ -3,6 +3,10 @@ title: "Period cramps: what actually helps"
 excerpt: "Why cramps happen, what's worth trying first, and how to tell when it's more than a bad month."
 date: 2026-10-16
 topic: health
+related:
+  - endometriosis-guide
+  - exercise-and-your-cycle
+  - whats-normal-when-to-see-a-doctor
 sources:
   - label: "Dysmenorrhea: Painful periods, ACOG"
     url: "https://www.acog.org/womens-health/faqs/dysmenorrhea-painful-periods"
@@ -24,7 +28,7 @@ Check the label, and ask a pharmacist first if you have asthma, stomach or kidne
 
 ## Moving, gently
 
-It may be the last thing you feel like doing, but regular aerobic exercise such as walking, swimming or cycling can ease period pain. It doesn't have to be a workout. A short walk or some stretching on the living room floor counts.
+It may be the last thing you feel like doing, but regular aerobic exercise such as walking, swimming or cycling can ease period pain. It doesn't have to be a workout. A short walk or some stretching on the living room floor counts. There's more in [exercise and your cycle](/blog/exercise-and-your-cycle).
 
 ## Sleep and massage
 

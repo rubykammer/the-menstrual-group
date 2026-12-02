@@ -107,6 +107,36 @@ export const topics = [
 ] as const;
 
 export type Topic = (typeof topics)[number];
+
+/**
+ * Where each topic's articles send a reader next: the site page that turns
+ * what they just read into something to do. Shown at the end of every article.
+ */
+export const topicNextSteps: Record<
+  (typeof topics)[number]["slug"],
+  { href: string; label: string; text: string }
+> = {
+  "cycle-basics": {
+    href: "/your-cycle",
+    label: "Explore your cycle, phase by phase",
+    text: "See what each phase tends to feel like, and how to work with it rather than against it.",
+  },
+  health: {
+    href: "/your-cycle#doctor-heading",
+    label: "Check the signs it's time to see a doctor",
+    text: "A short list of the symptoms that deserve a professional opinion, so nothing gets brushed off.",
+  },
+  "everyday-life": {
+    href: "/best-period-product",
+    label: "Find the period product that suits you",
+    text: "Answer a few questions about your flow and your days, and see which products fit best.",
+  },
+  "for-partners": {
+    href: "/quiz/partners",
+    label: "Take the period partner quiz",
+    text: "Five everyday moments, and the move that actually helps in each one.",
+  },
+};
 export type TopicSlug = Topic["slug"];
 
 /** Each topic borrows a cycle-phase colour, for its labels and badges. */

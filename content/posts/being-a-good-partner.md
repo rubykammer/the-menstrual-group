@@ -3,6 +3,10 @@ title: "How to be a good partner during your partner's period"
 excerpt: "You don't need a grand gesture or a biology degree. Small, unprompted, practical kindness goes a long way."
 date: 2026-10-24
 topic: for-partners
+related:
+  - what-to-say-and-what-not-to
+  - supporting-a-partner-with-pmdd
+  - cramps-what-actually-helps
 sources:
   - label: "Period pain, NHS"
     url: "https://www.nhs.uk/conditions/period-pain/"

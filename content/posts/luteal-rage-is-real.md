@@ -3,6 +3,10 @@ title: "Luteal rage is real. Here's the science."
 excerpt: "Premenstrual anger isn't a character flaw or a joke. Research shows some brains react strongly to normal hormone changes, and that it can be treated."
 date: 2026-11-06
 topic: health
+related:
+  - pms-or-pmdd
+  - supporting-a-partner-with-pmdd
+  - menstrual-cycle-explained
 sources:
   - label: "Differential behavioral effects of gonadal steroids in women with and in those without premenstrual syndrome, New England Journal of Medicine (1998)"
     url: "https://pubmed.ncbi.nlm.nih.gov/9435325/"

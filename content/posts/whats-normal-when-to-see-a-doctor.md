@@ -3,6 +3,10 @@ title: "What's normal, and when it's time to see a doctor"
 excerpt: "Periods vary a lot from person to person. These are the signs that deserve a professional opinion."
 date: 2026-10-22
 topic: health
+related:
+  - irregular-periods-explained
+  - endometriosis-guide
+  - cramps-what-actually-helps
 sources:
   - label: "Heavy menstrual bleeding, ACOG"
     url: "https://www.acog.org/womens-health/faqs/heavy-menstrual-bleeding"
@@ -16,7 +20,7 @@ Many people were taught that periods are simply meant to be miserable, so they p
 
 ## What usually falls within normal
 
-- A cycle of 21 to 35 days for adults. Teens can be more irregular, because cycles can take years to settle.
+- A cycle of 21 to 35 days for adults. Teens can be more irregular, because cycles can take years to settle. See [irregular or late periods](/blog/irregular-periods-explained) for the common reasons a cycle shifts.
 - Bleeding for 2 to 7 days.
 - Blood that is red, pink or brown, depending on how heavy the flow is.
 - Cramps, bloating, tender breasts or low mood that are annoying but manageable.

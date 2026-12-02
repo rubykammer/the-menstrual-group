@@ -3,6 +3,10 @@ title: "Endometriosis: what it is, and how to support someone who has it"
 excerpt: "It affects around one in ten women of reproductive age, and diagnosis can take a long time. Here's what everyone should know."
 date: 2026-10-02
 topic: health
+related:
+  - cramps-what-actually-helps
+  - whats-normal-when-to-see-a-doctor
+  - being-a-good-partner
 sources:
   - label: "Endometriosis fact sheet, World Health Organization"
     url: "https://www.who.int/news-room/fact-sheets/detail/endometriosis"
@@ -52,4 +56,4 @@ There's currently no cure, but symptoms can be managed. Options include pain rel
 
 **Get support for yourself.** Chronic pain affects relationships. It's okay to find this hard too. A counselor or a partners' support group can give you somewhere to take that.
 
-> **If you're a partner:** you can't fix endometriosis, and it won't help to try. Your job is to be steady, informed and on their side, especially on the days nothing helps.
+> **If you're a partner:** you can't fix endometriosis, and it won't help to try. Your job is to be steady, informed and on their side, especially on the days nothing helps. [How to be a good partner during your partner's period](/blog/being-a-good-partner) has everyday ideas.

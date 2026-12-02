@@ -20,7 +20,10 @@ Add a Markdown file to `content/posts/`. The file name becomes the URL.
 title: "Your title"
 excerpt: "One or two sentences for cards and search results."
 date: 2026-11-01
+updated: 2026-12-01 # optional: only after a meaningful revision
 topic: health # cycle-basics, health, everyday-life or for-partners
+related: # optional: up to three slugs to show first under "Keep reading"
+  - pms-or-pmdd
 sources:
   - label: "Source name"
     url: "https://example.com"
@@ -28,6 +31,8 @@ sources:
 
 Your article. Use `##` headings to fill the "In this article" list, and a `>` blockquote for a highlighted note.
 ```
+
+Before writing, read [the content strategy](docs/content-strategy.md): who we write for, how articles link together, and what to write next. Each topic's articles end with a "next step" card, set in `topicNextSteps` in `lib/site.ts`.
 
 ## Period products
 

@@ -7,7 +7,8 @@ import { PostArt } from "@/components/PostArt";
 import { PostCard } from "@/components/PostCard";
 import { ReadingProgress } from "@/components/ReadingProgress";
 import { formatDate, getAllPosts, getPost, getRelatedPosts } from "@/lib/posts";
-import { getTopic, topicAccents } from "@/lib/site";
+import { getTopic, topicAccents, topicNextSteps } from "@/lib/site";
+import { ButtonLink } from "@/components/ButtonLink";
 import { absoluteUrl, breadcrumbs, organization, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -51,7 +52,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           headline: post.title,
           description: post.excerpt,
           datePublished: post.date,
-          dateModified: post.date,
+          dateModified: post.updated,
           articleSection: topic?.label,
           inLanguage: "en",
           image: absoluteUrl(`${path}/opengraph-image`),
@@ -98,6 +99,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <p className="mt-4 text-lg text-muted sm:text-xl">{post.excerpt}</p>
           <p className="mt-4 text-sm font-semibold text-muted">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
+            {post.updated !== post.date && (
+              <>
+                <span aria-hidden="true"> · </span>
+                Updated{" "}
+                <time dateTime={post.updated}>{formatDate(post.updated)}</time>
+              </>
+            )}
             <span aria-hidden="true"> · </span>
             {post.readingMinutes} min read
           </p>
@@ -133,6 +141,19 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
           <div id="article-text" className="min-w-0 max-w-[42rem]">
             <ReadingProgress target="article-text" />
             <ArticleBody content={post.content} />
+
+            <aside
+              aria-labelledby="next-step-heading"
+              className="mt-12 rounded-card bg-mist p-6 sm:p-8"
+            >
+              <h2 id="next-step-heading" className="text-2xl">
+                {topicNextSteps[post.topic].label}
+              </h2>
+              <p className="mt-2 text-muted">{topicNextSteps[post.topic].text}</p>
+              <ButtonLink href={topicNextSteps[post.topic].href} className="mt-5">
+                Take a look
+              </ButtonLink>
+            </aside>
 
             <footer className="mt-12">
               <div className="phase-stripe mb-6 w-24" aria-hidden="true" />

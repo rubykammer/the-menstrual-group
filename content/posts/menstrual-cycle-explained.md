@@ -3,6 +3,10 @@ title: "The menstrual cycle, explained without the awkwardness"
 excerpt: "A period is only one part of the story. Here's what's happening across the whole month, in plain language."
 date: 2026-10-27
 topic: cycle-basics
+related:
+  - ovulation-explained
+  - irregular-periods-explained
+  - exercise-and-your-cycle
 sources:
   - label: "Your menstrual cycle, Office on Women's Health"
     url: "https://womenshealth.gov/menstrual-cycle/your-menstrual-cycle"
@@ -35,7 +39,7 @@ Estrogen and progesterone act throughout the body, so a cycle can touch sleep, s
 ## Common myths
 
 - **"You can't get pregnant on your period."** It's less likely, but it can happen, especially with shorter cycles.
-- **"Everyone ovulates on day 14."** Only if their cycle happens to fit the averages. Ovulation timing varies, even for the same person.
+- **"Everyone ovulates on day 14."** Only if their cycle happens to fit the averages. Ovulation timing varies, even for the same person. Our [guide to ovulation](/blog/ovulation-explained) explains why.
 - **"Cycles sync up when people live together."** It's a popular idea, but the evidence for it is weak.
 
 > **If you're a partner:** you don't need to memorize hormone charts. Knowing that a cycle is a whole month of changes, and not five days of bleeding, already puts you ahead of most people.

@@ -13,7 +13,7 @@ import { topics } from "@/lib/site";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
-  const newest = posts[0]?.date;
+  const newest = posts.map((post) => post.updated).sort().at(-1);
 
   const entry = (
     path: string,
@@ -50,7 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       entry(`/blog/${post.slug}`, {
         priority: 0.8,
         changeFrequency: "monthly",
-        lastModified: post.date,
+        lastModified: post.updated,
       }),
     ),
     ...topics.map((topic) =>

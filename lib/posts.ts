@@ -14,7 +14,11 @@ export type Post = {
   title: string;
   excerpt: string;
   date: string;
+  /** When the article was last meaningfully revised; the same as date until then. */
+  updated: string;
   topic: TopicSlug;
+  /** Slugs of hand-picked follow-on reads, shown first under "Keep reading". */
+  related: string[];
   sources: Source[];
   content: string;
   headings: Heading[];
@@ -27,6 +31,10 @@ export function slugify(text: string) {
     .replace(/[^a-z0-9\s-]/g, "")
     .trim()
     .replace(/\s+/g, "-");
+}
+
+function isoDate(value: unknown) {
+  return new Date(value as string).toISOString().slice(0, 10);
 }
 
 function readPost(fileName: string): Post {
@@ -48,8 +56,10 @@ function readPost(fileName: string): Post {
     title: data.title,
     excerpt: data.excerpt,
     // YAML parses bare dates into Date objects
-    date: new Date(data.date).toISOString().slice(0, 10),
+    date: isoDate(data.date),
+    updated: isoDate(data.updated ?? data.date),
     topic: data.topic,
+    related: data.related ?? [],
     sources: data.sources ?? [],
     content,
     headings,
@@ -61,11 +71,21 @@ function readPost(fileName: string): Post {
 }
 
 export function getAllPosts() {
-  return fs
+  const posts = fs
     .readdirSync(POSTS_DIR)
     .filter((file) => file.endsWith(".md"))
     .map(readPost)
     .sort((a, b) => b.date.localeCompare(a.date));
+
+  // A typo in `related` should fail the build, not quietly drop a link
+  const slugs = new Set(posts.map((post) => post.slug));
+  for (const post of posts) {
+    const missing = post.related.find((slug) => !slugs.has(slug));
+    if (missing) {
+      throw new Error(`${post.slug}.md: related post "${missing}" doesn't exist`);
+    }
+  }
+  return posts;
 }
 
 export function getPost(slug: string) {
@@ -76,11 +96,19 @@ export function getPostsByTopic(topic: TopicSlug) {
   return getAllPosts().filter((post) => post.topic === topic);
 }
 
+/**
+ * Follow-on reads: the article's hand-picked `related` slugs first, then the
+ * rest of its topic, then everything else, newest first.
+ */
 export function getRelatedPosts(post: Post, count = 3) {
   const others = getAllPosts().filter((other) => other.slug !== post.slug);
-  const sameTopic = others.filter((other) => other.topic === post.topic);
-  const rest = others.filter((other) => other.topic !== post.topic);
-  return [...sameTopic, ...rest].slice(0, count);
+  const picked = post.related
+    .map((slug) => others.find((other) => other.slug === slug))
+    .filter((other): other is Post => Boolean(other));
+  const rest = others.filter((other) => !picked.includes(other));
+  const sameTopic = rest.filter((other) => other.topic === post.topic);
+  const elsewhere = rest.filter((other) => other.topic !== post.topic);
+  return [...picked, ...sameTopic, ...elsewhere].slice(0, count);
 }
 
 /** Markdown without its link addresses and formatting marks. */

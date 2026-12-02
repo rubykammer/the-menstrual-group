@@ -3,6 +3,10 @@ title: "What to say, and what not to"
 excerpt: "A few small changes in phrasing can turn a tense moment into a kind one. Here's a cheat sheet."
 date: 2026-10-12
 topic: for-partners
+related:
+  - being-a-good-partner
+  - supporting-a-partner-with-pmdd
+  - luteal-rage-is-real
 sources:
   - label: "Premenstrual syndrome, ACOG"
     url: "https://www.acog.org/womens-health/faqs/premenstrual-syndrome"
@@ -29,7 +33,7 @@ If your partner brings up the same concern in a calm week, you'll wish you had l
 
 ## Why comparing never helps
 
-You may have a colleague whose periods are no big deal, or a sister who powers through. That has nothing to do with the person in front of you. Pain is hard to compare, and severe period pain can be a sign of a medical condition. Start from believing them.
+You may have a colleague whose periods are no big deal, or a sister who powers through. That has nothing to do with the person in front of you. Pain is hard to compare, and severe period pain can be a sign of a medical condition such as [endometriosis](/blog/endometriosis-guide). Start from believing them.
 
 ## When to raise the pattern
 

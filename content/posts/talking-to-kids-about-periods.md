@@ -3,6 +3,10 @@ title: "Talking to kids about periods: a guide for moms and dads"
 excerpt: "Periods can start as early as eight, so the first talk should come early. And yes, boys need it too."
 date: 2026-09-25
 topic: everyday-life
+related:
+  - guide-to-period-products
+  - menstrual-cycle-explained
+  - irregular-periods-explained
 sources:
   - label: "Starting periods, NHS"
     url: "https://www.nhs.uk/conditions/periods/starting-periods/"
@@ -30,7 +34,7 @@ Your son will grow up to have classmates, friends, colleagues and maybe a partne
 
 If you're a dad raising a daughter, particularly on your own, you might feel out of your depth. You don't need to be an expert. Learn the basics, stay calm, and make it clear she can come to you. These are the only qualifications.
 
-- Keep pads in the bathroom before they're needed, and show her where they are.
+- Keep pads in the bathroom before they're needed, and show her where they are. Our [guide to period products](/blog/guide-to-period-products) covers the other options when she's ready.
 - Ask if she'd like to talk to an aunt, a family friend or a doctor as well. Having another trusted adult is a bonus, and it doesn't mean you've failed.
 - Shop for supplies together, or just restock without comment.
 
@@ -40,7 +44,7 @@ A little pouch for her school bag takes the fear out of a first period happening
 
 ## What to tell them to expect
 
-- The first periods may be irregular, and cycles can take a few years to settle.
+- The first periods may be irregular, and cycles can take a few years to settle. (More on that in [irregular or late periods](/blog/irregular-periods-explained).)
 - A period usually lasts between 2 and 7 days.
 - Pads should be changed at least every 4 to 8 hours.
 - It looks like more blood than it really is.

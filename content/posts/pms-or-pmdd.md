@@ -3,6 +3,10 @@ title: "PMS or PMDD? How to tell the difference"
 excerpt: "Most people get some premenstrual symptoms. For a smaller group they're severe, and there's real help available."
 date: 2026-10-08
 topic: health
+related:
+  - luteal-rage-is-real
+  - supporting-a-partner-with-pmdd
+  - whats-normal-when-to-see-a-doctor
 sources:
   - label: "Premenstrual syndrome, Office on Women's Health"
     url: "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome"
@@ -44,6 +48,6 @@ The key difference is impact. PMS is unpleasant. PMDD gets in the way of daily l
 
 ## If it's someone you love
 
-Don't diagnose your partner, and please never say "it's just your PMDD" during a disagreement. Pick a calm moment in a good week, say what you've noticed, and ask how you can help. Later, you can agree together on a plan for hard days: what helps, what doesn't, and who to call.
+Don't diagnose your partner, and please never say "it's just your PMDD" during a disagreement. Pick a calm moment in a good week, say what you've noticed, and ask how you can help. Later, you can agree together on a plan for hard days: what helps, what doesn't, and who to call. Our [guide to supporting a partner with PMDD](/blog/supporting-a-partner-with-pmdd) walks through it.
 
 > **If you're a partner:** two things can be true. Symptoms can be intense, and how you both treat each other still matters. Support doesn't mean accepting cruelty, and needing support doesn't make someone a burden. If it's hard on you too, counseling can help you both.

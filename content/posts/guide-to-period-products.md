@@ -3,6 +3,10 @@ title: "Pads, tampons, cups and more: a no-fuss guide to period products"
 excerpt: "What each one is, how often to change it, and how to know which might work for you."
 date: 2026-09-17
 topic: everyday-life
+related:
+  - talking-to-kids-about-periods
+  - whats-normal-when-to-see-a-doctor
+  - cramps-what-actually-helps
 sources:
   - label: "Your first period, ACOG"
     url: "https://www.acog.org/womens-health/faqs/your-first-period"
