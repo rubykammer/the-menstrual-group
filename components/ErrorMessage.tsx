@@ -1,5 +1,6 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 import { ButtonLink } from "@/components/ButtonLink";
 
@@ -16,6 +17,7 @@ export function ErrorMessage({
 }) {
   useEffect(() => {
     console.error(error);
+    Sentry.captureException(error);
   }, [error]);
 
   // Server errors carry a digest that matches the server logs; showing it
